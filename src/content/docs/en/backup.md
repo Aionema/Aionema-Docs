@@ -13,6 +13,8 @@ description: Keep a full backup, move one bot in a life archive or bring in sele
 
 Record the version, name, `LifeId` and storage location first. For previews, move between **the same version**. Try a newer version in a separate directory and keep the original program.
 
+**Trying the alpha.25 source build after alpha.24?** Use a fresh directory or a separate Docker volume. The new build cannot reuse the old database directly. Retained plugin data is for [reinstalling on the same machine](/en/plugins/#restore-data-when-reinstalling). Make a separate backup before moving.
+
 ## Back up local settings
 
 1. Press **Ctrl+C** or run `docker compose stop`. Confirm that nothing is writing to the directory.
