@@ -1,0 +1,16 @@
+{
+  "name": "<Your Bot Name>",
+  "source": "native/chat",
+  "grants": [
+    {
+      "scope": {
+        "platform": "console",
+        "account": "local",
+        "audience": "group",
+        "conversation": "<Your Chat Name>",
+        "topic": null
+      },
+      "can_send": true
+    }
+  ]
+}

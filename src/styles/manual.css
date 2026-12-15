@@ -1,0 +1,85 @@
+:root {
+  --sl-color-accent-low: #142958;
+  --sl-color-accent: #3564d4;
+  --sl-color-accent-high: #aecbff;
+  --sl-color-bg-nav: #101927;
+  --sl-color-bg-sidebar: #0e1623;
+  --sl-color-bg: #101927;
+  --sl-content-width: 49rem;
+  --sl-line-height: 1.8;
+  --sl-font: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --sl-text-h1: clamp(1.9rem, 3.6vw, 2.45rem);
+  --sl-text-h2: clamp(1.42rem, 2.5vw, 1.7rem);
+  --sl-text-h3: 1.23rem;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #ebf2ff;
+  --sl-color-accent: #244eb0;
+  --sl-color-accent-high: #173c90;
+  --sl-color-bg: #fff;
+  --sl-color-bg-nav: #fff;
+  --sl-color-bg-sidebar: #f7f9fd;
+}
+.site-title { font-size: 1.14rem; letter-spacing: -.01em; color: var(--sl-color-white); gap: .65rem; }
+.site-title img { height: 2rem; width: 2rem; }
+.sl-markdown-content :is(td, th) { padding: .62rem .8rem; vertical-align: top; }
+.sl-markdown-content tr > :first-child { padding-left: 0; }
+.sl-markdown-content :is(td, th, p, li) code { overflow-wrap: anywhere; }
+.sl-markdown-content :is(h2,h3) { text-wrap: pretty; }
+.sl-markdown-content :is(h2,h3) + p { margin-top: .65rem; }
+.sl-markdown-content a { text-underline-offset: .21em; }
+.sl-markdown-content details { border-radius: .4rem; }
+.sidebar-content [aria-current='page'] { font-weight: 600; }
+:root[data-has-hero] .hero {
+  grid-template-columns: 1fr;
+  margin-top: .85rem;
+  background: linear-gradient(90deg, #04102bc9, #04102b5e 51%, transparent 76%),
+    url('/dawn.webp') 50% 64% / cover no-repeat #06162f;
+  border-radius: 1.35rem;
+  padding: clamp(2.5rem, 6vw, 4.7rem) clamp(1.4rem, 5vw, 4rem);
+}
+.hero .stack { gap: 1.55rem; text-align: left; }
+.hero .copy { align-items: flex-start; }
+.hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.9rem); font-weight: 680; letter-spacing: -.035em; color: #fff; }
+.hero h1 span { display: block; color: #b6d6ff; font-size: .86rem; font-weight: 600; letter-spacing: .14em; margin-bottom: 1rem; text-transform: uppercase; }
+.hero .tagline { color: #eef4ff; line-height: 1.8; max-width: min(57%, 28rem); font-size: 1.05rem; text-wrap: pretty; }
+.hero .actions { justify-content: flex-start; gap: .75rem; }
+.hero .sl-link-button { border-radius: .65rem; font-size: .95rem; padding: .72rem 1.2rem; font-weight: 600; }
+.hero .sl-link-button.primary { background: #e9f4ff; color: #102b59; }
+.hero .sl-link-button.secondary { background: #04152d88; border: 1px solid #d5e6ff99; color: white; }
+.hero .sl-link-button:hover { background: #fff; color: #142f5f; }
+@media (max-width: 49.99rem) {
+  :root[data-has-hero] .hero {
+    background-image: linear-gradient(0deg,#051430 0%,#051430fa 34%,#0514309c 59%,transparent 80%), url('/dawn.webp');
+    background-position: center, 75% top;
+    background-size: cover, auto 72%;
+    padding-block: 10.5rem 1.45rem;
+    margin-top: 0;
+  }
+  .hero .tagline { max-width: 100%; font-size: .98rem; }
+  .hero .sl-link-button { font-size: .88rem; padding: .62rem .9rem; }
+}
+@media (max-width: 49.99rem) {
+  :root[data-has-hero] .right-group { display: flex; }
+  :root[data-has-hero] .right-group :is(.social-icons, starlight-theme-select) { display: none; }
+  :root[data-has-hero] .header { gap: .35rem; }
+  :root[data-has-hero] .title-wrapper { flex: 1; }
+  :root[lang="en"][data-has-hero] .site-title { font-size: .99rem; gap: .45rem; }
+  .sl-markdown-content td:first-child { min-width: 5.2rem; }
+}
+@media (max-width: 24rem) {
+  .site-title { font-size: .99rem; gap: .4rem; }
+  .site-title img { height: 1.65rem; width: 1.65rem; }
+  .hero h1 { font-size: 1.9rem; }
+}
+
+@media (max-width: 22.5rem) {
+  :root[lang="en"][data-has-hero] .site-title img { display: none; }
+}
+.sl-markdown-content .expressive-code pre[data-language="text"] + .copy button { opacity: 1; }
+.sl-markdown-content .expressive-code pre[data-language="text"] code { padding-inline-end: 2.65rem; }
+.sl-markdown-content .expressive-code pre[data-language="text"] .code { line-height: 1.8; }
+@media (hover: none) {
+  .sl-markdown-content .expressive-code .copy button { opacity: 1; }
+  .sl-markdown-content .expressive-code pre code { padding-inline-end: 2.5rem; }
+}

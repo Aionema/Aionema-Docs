@@ -1,0 +1,32 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+const en = Astro.locals.starlightRoute.locale === 'en';
+const pages = [
+  ['deploy', 'laptop', '在电脑上安装', '选系统、起名字，选好聊天记录放在哪儿。', 'Install on a computer', 'Choose a system, a name and a home for your files.'],
+  ['docker', 'server', '用 Docker 运行', '挂载数据目录，确认重启后还能接着聊。', 'Run with Docker', 'Mount your data and check that it survives a restart.'],
+  ['agent', 'document', '让 AI 帮我装', '复制一句话，先检查电脑再安装。', 'Ask an AI to install it', 'Copy a prompt that checks the machine and asks first.'],
+  ['models', 'setting', '接入聊天模型', '对照管理台填好地址、密钥和模型 ID。', 'Connect a model', 'Match the address, key and model ID to the fields you see.'],
+  ['platforms', 'comment', '接入 QQ 或 Telegram', '选一个私聊试发消息，再把机器人带进群。', 'Connect QQ or Telegram', 'Try a private chat before inviting your bot to a group.'],
+  ['memory', 'open-book', '教它记住一句话', '看看它学到了什么，找回原话，改掉记错的地方。', 'Teach it a phrase', 'Look up a memory, check its source and fix mistakes.'],
+] as const;
+const root = en ? '/en/' : '/';
+---
+<nav class="directory not-content" aria-label={en ? 'Popular guides' : '常用指南'}>
+  {pages.map(([slug, icon, title, description, name, summary]) => (
+    <a href={root + slug + '/'}>
+      <Icon name={icon} size="1.45rem" />
+      <strong>{en ? name : title}</strong>
+      <span>{en ? summary : description}</span>
+      <Icon name="right-arrow" size="1.1rem" />
+    </a>
+  ))}
+</nav>
+<style>
+  .directory { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2.4rem; }
+  a { display: grid; grid-template-columns: auto 1fr auto; align-content: start; align-items: center; gap: .42rem .7rem; border-top: 1px solid var(--sl-color-gray-5); padding: 1.45rem 0; text-decoration: none; color: var(--sl-color-text-accent); }
+  strong { font-size: 1.12rem; color: var(--sl-color-white); }
+  span { grid-row: 2; grid-column: 2 / -1; color: var(--sl-color-gray-2); font-size: .95rem; text-wrap: pretty; }
+  a:hover strong { color: var(--sl-color-text-accent); text-decoration: underline; text-underline-offset: .22em; }
+  @media(max-width: 62rem) { .directory { grid-template-columns: repeat(2, 1fr); } }
+  @media(max-width: 40rem) { .directory { grid-template-columns: 1fr; } a { padding-block: 1.1rem; } }
+</style>

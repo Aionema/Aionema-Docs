@@ -1,0 +1,13 @@
+---
+import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
+const en = Astro.locals.starlightRoute.locale === 'en';
+const root = en ? '/en/' : '/';
+---
+<a href={root + 'start/'}>{en ? 'Start here' : '快速上手'}</a>
+<a href={root + 'faq/'}>{en ? 'FAQ' : '常见问题'}</a>
+<SocialIcons />
+<style>
+  a { color: var(--sl-color-gray-2); text-decoration: none; font-size: .9rem; font-weight: 500; white-space: nowrap; }
+  a:hover { color: var(--sl-color-text-accent); text-decoration: underline; }
+  @media (min-width: 50rem) and (max-width: 68rem) { a { display: none; } }
+</style>

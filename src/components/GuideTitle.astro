@@ -1,0 +1,43 @@
+---
+import PageTitle from '@astrojs/starlight/components/PageTitle.astro';
+const { entry, locale, hasSidebar } = Astro.locals.starlightRoute;
+const en = locale === 'en';
+const body = (entry.body || '').replace(/\]\([^)]+\)/g, ']').replace(/^import .*$/gm, '');
+const han = body.match(/\p{Script=Han}/gu)?.length || 0;
+const words = body.match(/[A-Za-z0-9][\w.-]*/g)?.length || 0;
+const minutes = Math.max(1, Math.ceil(han / 350 + words / 220));
+---
+<PageTitle />
+{hasSidebar && (
+  <div class="guide-tools" data-pagefind-ignore>
+    <span>{en ? minutes + ' min read' : '约 ' + minutes + ' 分钟读完'}</span>
+    <a href={'/md/' + entry.id + '.md'}>{en ? 'View Markdown' : '查看 Markdown'}</a>
+    <button type="button" aria-pressed="false" data-reading-width>
+      {en ? 'Wide view' : '宽栏阅读'}
+    </button>
+  </div>
+)}
+<script>
+  const control = document.querySelector<HTMLButtonElement>('[data-reading-width]');
+  if (control) {
+    const apply = (enabled: boolean) => {
+      document.documentElement.toggleAttribute('data-wide-reading', enabled);
+      control.setAttribute('aria-pressed', String(enabled));
+    };
+    try { apply(localStorage.getItem('handbook-wide') === 'true'); } catch { apply(false); }
+    control.addEventListener('click', () => {
+      const enabled = control.getAttribute('aria-pressed') !== 'true';
+      apply(enabled);
+      try { localStorage.setItem('handbook-wide', String(enabled)); } catch {}
+    });
+  }
+</script>
+<style>
+  .guide-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1.1rem; margin-block: .8rem 0; color: var(--sl-color-gray-3); font-size: .865rem; }
+  a, button { color: var(--sl-color-text-accent); text-decoration: none; }
+  button { cursor: pointer; font: inherit; background: none; border: 0; padding: 0; }
+  button[aria-pressed=true], button:hover, a:hover { text-decoration: underline; text-underline-offset: .25em; }
+  :global(:root[data-wide-reading]) { --sl-content-width: 64rem; }
+  @media(max-width: 87rem) { button { display: none; } }
+  @media print { .guide-tools { display: none; } }
+</style>

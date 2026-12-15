@@ -1,0 +1,118 @@
+---
+title: 在电脑上安装
+description: 在 Windows、macOS 或 Linux 上，给机器人取名、指定保存位置、启动和重启管理台。
+prev:
+  link: /start/
+  label: 快速上手
+next:
+  link: /chat/
+  label: 登录和第一次聊天
+---
+
+import BirthFile from '../../components/BirthFile.astro';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+## 下载适合你的包
+
+打开 [alpha.24 下载页](https://github.com/Aionema/Aionema/releases/tag/v0.1.0-alpha.24)，展开 **Assets**。文件名以 `aionema-0.1.0-alpha.24-` 开头。下载与你的电脑对应的文件和 `SHA256SUMS`。
+
+| 电脑 | 怎么确认 | 文件名结尾 |
+| --- | --- | --- |
+| Windows 64 位 Intel 或 AMD | 设置 → 系统 → 系统信息 → 系统类型 | `windows-x86_64.zip` |
+| Mac，Apple 芯片 | 苹果菜单 → 关于本机 → 芯片 | `macos-arm64.zip` |
+| Mac，Intel 处理器 | 关于本机 → 处理器 | `macos-x86_64.zip` |
+| Linux | 终端运行 `uname -m`，显示 `x86_64` 或 `aarch64` | `linux-x86_64.tar.gz` 或 `linux-arm64.tar.gz` |
+
+在下载目录打开终端。把下方的占位符换成刚下载的完整文件名。对比输出与 `SHA256SUMS` 同名行的 64 位校验值，相同再完整解压。下载页里的 Source code 是源码。
+
+<Tabs>
+<TabItem label="Windows">
+
+```powershell
+Get-FileHash -Algorithm SHA256 ".\<Your Archive>"
+```
+
+</TabItem>
+<TabItem label="macOS">
+
+```sh
+shasum -a 256 "<Your Archive>"
+```
+
+</TabItem>
+<TabItem label="Linux">
+
+```sh
+sha256sum "<Your Archive>"
+```
+
+</TabItem>
+</Tabs>
+
+## 给机器人起名
+
+如果你使用**带首次命名页的 alpha.25 源码版**，在启动前选好空数据目录，设置 `AIONEMA_DATA` 和 `AIONEMA_LISTEN`，直接运行 `aionema serve`。登录后在[管理台取名](/chat/#进入管理台)，跳过下面的文件创建步骤。
+
+**首次使用 alpha.24 时，在打开启动器之前做这一步。** 先选一个你有权写入、以后会一直保留的空文件夹。程序和数据分开放。把下方生成的 `birth.json` 移到这个文件夹。检查文件名，尤其是浏览器给重名文件加的数字和 `.txt` 后缀。
+
+<BirthFile />
+
+也可以[下载空白模板](/birth.json)，在文本编辑器里填好两个名字，按 UTF-8 保存。[看看每一项的意思](/json/)。
+
+## 第一次启动
+
+在解压后能看到 `aionema` 和 `aionema-import` 的目录中打开终端。Windows 可在文件夹空白处右键选「在终端中打开」。把 `<Your Data Directory>` 换成刚才的**完整路径**，保留引号。先确认里面只有你准备好的 `birth.json`。
+
+<Tabs syncKey="os">
+<TabItem label="Windows">
+
+```powershell
+$env:AIONEMA_DATA = "<Your Data Directory>"
+$env:AIONEMA_LISTEN = "127.0.0.1:8787"
+.\aionema-import.exe init "$env:AIONEMA_DATA\life.db" "$env:AIONEMA_DATA\birth.json"
+if ($LASTEXITCODE -eq 0) { .\aionema.exe serve }
+```
+
+</TabItem>
+<TabItem label="macOS / Linux">
+
+```sh
+export AIONEMA_DATA="<Your Data Directory>"
+export AIONEMA_LISTEN="127.0.0.1:8787"
+./aionema-import init "$AIONEMA_DATA/life.db" "$AIONEMA_DATA/birth.json" &&
+  ./aionema serve
+```
+
+</TabItem>
+</Tabs>
+
+看到 `life` 编号和 `staged` 就说明名字已经写好。随后启动窗口会显示 `First administrator token` 和管理台地址。把令牌存到密码管理器，保留终端窗口，打开 [http://127.0.0.1:8787/](http://127.0.0.1:8787/) 继续[登录和试聊](/chat/)。如果端口被占用，把 `8787` 换成空闲端口，浏览器也用新地址。
+
+已经有 `life.db` 时，请直接按下面的方法重启。改 `birth.json` 不会重命名已有机器人。旧版个别提示使用固定称呼，以侧栏显示的名字和编号为准。
+
+## 下次怎么打开
+
+在运行服务的窗口按 **Ctrl+C** 停止。重新打开终端时要再次指定**原路径**。可以把下面的启动命令保存在本机，不含令牌。
+
+<Tabs syncKey="os">
+<TabItem label="Windows">
+
+```powershell
+$env:AIONEMA_DATA = "<Your Data Directory>"
+$env:AIONEMA_LISTEN = "127.0.0.1:8787"
+if (Test-Path -LiteralPath "$env:AIONEMA_DATA\life.db") { .\aionema.exe serve }
+```
+
+</TabItem>
+<TabItem label="macOS / Linux">
+
+```sh
+export AIONEMA_DATA="<Your Data Directory>"
+export AIONEMA_LISTEN="127.0.0.1:8787"
+test -f "$AIONEMA_DATA/life.db" && ./aionema serve
+```
+
+</TabItem>
+</Tabs>
+
+没有输出时先核对路径。想自动打开浏览器，可在**设置过同一目录的终端**把 `serve` 换成 `launch`。双击启动器会使用它收到的环境变量，找不到 `AIONEMA_DATA` 时使用系统的版本目录。[找回原目录](/faq/)

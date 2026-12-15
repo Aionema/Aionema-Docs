@@ -1,0 +1,15 @@
+{
+  "heading.anchorLabel": "跳到「{{title}}」",
+  "tableOfContents.onThisPage": "本页目录",
+  "tableOfContents.overview": "回到顶部",
+  "pagefind.clear_search": "清空搜索",
+  "pagefind.load_more": "查看更多结果",
+  "pagefind.search_label": "搜索手册",
+  "pagefind.filters_label": "筛选",
+  "pagefind.zero_results": "没有找到「[SEARCH_TERM]」，试试更短的关键词。",
+  "pagefind.many_results": "找到 [COUNT] 条与「[SEARCH_TERM]」相关的结果",
+  "pagefind.one_result": "找到 1 条与「[SEARCH_TERM]」相关的结果",
+  "pagefind.alt_search": "没有找到「[SEARCH_TERM]」，以下是「[DIFFERENT_TERM]」的结果。",
+  "pagefind.search_suggestion": "没有找到「[SEARCH_TERM]」，可以试试这些关键词。",
+  "pagefind.searching": "正在搜索「[SEARCH_TERM]」…"
+}

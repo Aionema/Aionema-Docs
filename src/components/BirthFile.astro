@@ -1,0 +1,43 @@
+---
+import template from '../../public/birth.json';
+const en = Astro.locals.starlightRoute.locale === 'en';
+---
+<section class="birth not-content" data-template={JSON.stringify(template)} aria-label={en ? 'Create birth.json' : '生成 birth.json'}>
+  <label>
+    {en ? 'Bot name' : '你想怎么称呼它？'}
+    <input required autocomplete="off" placeholder={template.name} data-bot />
+  </label>
+  <label>
+    {en ? 'First chat' : '第一个本机会话叫什么？'}
+    <input required autocomplete="off" placeholder={template.grants[0].scope.conversation} data-chat />
+  </label>
+  <a aria-disabled="true" download="birth.json">{en ? 'Save birth.json' : '保存 birth.json'}</a>
+  <small>{en ? 'Enter both names. Your browser creates this file locally.' : '填完两项就能保存。名字只在这个浏览器里处理。'}</small>
+</section>
+<script>
+  for (const section of document.querySelectorAll<HTMLElement>('.birth[data-template]')) {
+    const bot = section.querySelector<HTMLInputElement>('[data-bot]')!;
+    const chat = section.querySelector<HTMLInputElement>('[data-chat]')!;
+    const link = section.querySelector('a')!;
+    const update = () => {
+      const file = JSON.parse(section.dataset.template!);
+      const ready = [bot, chat].every((input) =>
+        input.value.trim() && !/^<[^>]+>$/.test(input.value.trim()));
+      link.setAttribute('aria-disabled', String(!ready));
+      if (!ready) return link.removeAttribute('href');
+      file.name = bot.value.trim();
+      file.grants[0].scope.conversation = chat.value.trim();
+      link.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(file, null, 2) + '\n');
+    };
+    section.addEventListener('input', update);
+    update();
+  }
+</script>
+<style>
+  .birth { margin-block: 1.5rem; border: 1px solid var(--sl-color-gray-5); padding: 1.25rem; border-radius: .8rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem,100%),1fr)); gap: 1rem; align-items: center; }
+  label { font-size: .95rem; font-weight: 600; color: var(--sl-color-white); }
+  input { font: inherit; font-weight: 400; width: 100%; padding: .5rem .7rem; border-radius: .4rem; border: 1px solid var(--sl-color-gray-4); background: var(--sl-color-bg); color: var(--sl-color-white); margin-top: .35rem; }
+  a { text-align: center; font-weight: 600; background: var(--sl-color-text-accent); padding: .55rem 1rem; border-radius: .4rem; color: var(--sl-color-bg); text-decoration: none; }
+  a[aria-disabled=true] { background: var(--sl-color-gray-5); color: var(--sl-color-gray-2); cursor: not-allowed; }
+  small { font-size: .88rem; color: var(--sl-color-gray-2); }
+</style>
