@@ -14,7 +14,7 @@ prev:
 | 换数据路径、端口、平台账号 | [启动环境](/deploy/)或 [Docker](/docker/) | 重新启动，Compose 改配置后用 `up -d` |
 | 改模型、学习、图片、插件 | 对应的管理台表单 | 本机保存，后续请求使用新设置 |
 
-日常使用点管理台里的按钮就够了。下面只有 **`birth.json` 是供你保存并传给程序的文件**。其余示例是浏览器点击保存时发送的 JSON。恒宇没有把它们合在一个 `config.json` 里。不要直接改 `life.db` 或 `console.db`。
+日常使用点管理台里的按钮就够了。创建机器人时使用的 `birth.json` 和[本地语义重排配置](#文字记忆和本地重排)可以保存成文件。其余示例展示的是管理台请求。请按对应入口操作，保留 `life.db`、`console.db` 由程序管理。
 
 ### 看一次真实的保存过程
 
@@ -54,9 +54,76 @@ prev:
 - `grants` 列出初始会话。这里仅有管理台会话，`platform` 保留 `console`、`account` 保留 `local`。
 - `conversation` 是会话名，`audience` 选 `group` 或 `direct`。没有话题时 `topic` 用 `null`。这里的 `can_send: true` 允许在这间本地会话里回复。
 
-**带首次命名页的 alpha.25 源码版**另有简便方式。启动前指定 `AIONEMA_LIFE_NAME`，或在 `GET /api/state` 显示 `setup_required: true` 时由部署者向 `POST /api/setup/life` 提交 `{"name":"<Your Bot Name>"}`。成功后重读状态。已有数据库忽略启动名字，重复创建返回 `409`。不要同时走两条创建路径。
+**本地 Beta RC**另有简便方式。启动前指定 `AIONEMA_LIFE_NAME`，或在 `GET /api/state` 显示 `setup_required: true` 时由部署者向 `POST /api/setup/life` 提交 `{"name":"<Your Bot Name>"}`。成功后重读状态。已有数据库忽略启动名字，重复创建返回 `409`。不要同时走两条创建路径。
+
+### 从 MaiBot 备份创建
+
+Beta RC 首次登录显示 `setup_required: true` 时，想[从备份开始](/backup/#beta-rc-第一次打开时导入-maibot)，先由部署者选择 ZIP。`POST /api/setup/maibot/inspect` 的请求体是原始 ZIP 字节，使用 `Content-Type: application/octet-stream`。核对返回的范围、待核实和跳过数量。部分导入必须先让用户确认实际覆盖范围。
+
+在同一登录的 15 分钟有效期内，用户确认后，向 `POST /api/setup/maibot/create` 提交 `{"ticket":"<Inspection Ticket>","name":"<Your Bot Name>","confirm":true}`。放弃时向 `POST /api/setup/maibot/cancel` 提交 `{"ticket":"<Inspection Ticket>"}`。先核对状态再决定是否重试，避免用空白创建抢先占用目录。
+
+## Beta RC 供应商、模型库和分工
+
+对应[在管理台选模型](/models/#beta-rc-在管理台选模型)。按顺序完成以下步骤。保存连接和配置后，还要试测并应用。
+
+1. 部署者从 `GET /api/model-library` 读取 `life`、`providers` 和 `models`。新增供应商用 `POST /api/model-library/provider`，将示例地址、配置名和密钥换成自己的。密钥只在本机填写。
+
+```json
+{
+  "life": "<Life ID>",
+  "name": "<Your Provider Name>",
+  "provider": "openai_compatible",
+  "base_url": "<Your API Base URL>",
+  "key": "<Your API Key>",
+  "clear_key": false,
+  "defaults": {
+    "timeout_seconds": 60
+  }
+}
+```
+
+2. 在返回的 `providers` 里找刚保存的供应商。把它的 `id` 和 `generation` 分别填入 `provider_id` 和 `provider_generation`。`POST /api/model-library/model` 只需要选择供应商和模型，沿用供应商的密钥。
+
+```json
+{
+  "life": "<Life ID>",
+  "provider_id": "<Provider ID>",
+  "provider_generation": "<Provider Generation>",
+  "name": "<Your Model Label>",
+  "model": "<Your Model ID>",
+  "chat_token_field": null,
+  "overrides": {}
+}
+```
+
+3. `GET /api/model-tasks/chat` 返回 `planner`、`replyer` 和 `profiles`。从 `planner.version` 取版本，从所选模型取 `name` 和 `generation`。向 `POST /api/model-tasks/chat/probe` 提交试测，会产生一次模型请求。
+
+```json
+{
+  "life": "<Life ID>",
+  "role": "planner",
+  "version": 0,
+  "name": "<Your Model Label>",
+  "generation": "<Model Generation>"
+}
+```
+
+4. 先核对返回的模型和试测结果。第一次应用时将同次试测返回的 `role`、`version` 和 `probe_id` 发给 `POST /api/model-tasks/chat/bind`。重读后看 `planner.valid`。更换已有规划模型请使用「比较后切换」。
+
+```json
+{
+  "life": "<Life ID>",
+  "role": "planner",
+  "version": 0,
+  "probe_id": "<Successful Probe ID>"
+}
+```
+
+独立回复将两次请求中的 `role` 改成 `replyer`，使用 `replyer.version` 和独立回复的试测结果。回到「跟随规划」时，向同一绑定接口提交 `role` 为 `replyer`、当前 `life`、`version` 和 `probe_id: null`。先确认用户希望哪些服务接收消息。
 
 ## 模型服务与首次使用
+
+下方是 alpha.24 的单表单流程。Beta RC 使用上面的供应商和模型库步骤。
 
 「添加服务 → 保存服务」对应 `POST /api/profiles`。先在 `GET /api/state` 的 `profiles.items` 核对配置名。
 
@@ -104,6 +171,8 @@ prev:
 
 `values` 是整行设置。可选 `temperature`、`top_p`、`max_output_tokens`、`timeout_seconds` 和 `reasoning_effort`。省略一项即恢复继承。单个模型的「参数」用对应的 `name` 和 `generation` **替换** `task`。添加服务时，思考力度的写法是 `config.reasoning.effort`。
 
+Beta RC 若只改某个模型在某一分工的表现，保留 `task` 并同时传入该模型的 `name`、`generation` 和这一项完整的 `values`。调参时规划模型的任务名是 `chat`，独立回复用 `replyer`。应用分工时角色名才用 `planner` 或 `replyer`。
+
 「模型分工」先读 `GET /api/model-tasks`。从 `items` 取该任务的 `version`，从 `profiles` 取服务的 `name` 和 `generation`。三项任务分别是 `vision`、`text_embedding` 和 `image_embedding`。向 `POST /api/model-tasks/probe` 提交试测，可能计费。
 
 ```json
@@ -127,9 +196,36 @@ prev:
 }
 ```
 
+### 推理摘要
+
+Beta RC 的 [推理摘要选项](/models/#怎样请求推理摘要)对应 `reasoning_summary`。在 OpenAI Responses 或 Gemini 的聊天设置中，`true` 表示请求，`false` 表示明确不请求，省略字段表示继承。所有层级都没设置时默认不请求。
+
+| 修改位置 | 字段 |
+| --- | --- |
+| 供应商默认参数 | `defaults.reasoning_summary` |
+| 模型库里的模型参数 | `overrides.reasoning_summary` |
+| 规划或独立回复的角色参数 | `values.reasoning_summary`，调参时 `task` 分别为 `chat` 或 `replyer` |
+
+下面只为指定模型的 Planner 请求摘要。先读 `GET /api/model-tuning`，替换版本和模型信息，保留该模型 `role_overrides.chat` 里其他已设置的参数，再向同一路径 POST。
+
+```json
+{
+  "life": "<Life ID>",
+  "version": 0,
+  "task": "chat",
+  "name": "<Your Model Label>",
+  "generation": "<Model Generation>",
+  "values": {
+    "reasoning_summary": true
+  }
+}
+```
+
+保存后在对应模型的 `effective.chat.reasoning_summary` 核对生效值。要恢复继承，只从完整的 `values` 中去掉这一项。视觉理解和向量任务不接收该字段。
+
 ## 学习设置
 
-`GET /api/learning-settings` 读取，`POST /api/learning-settings` 保存。`expression` 是表达，`jargon` 是黑话，`sticker` 是表情包。`learn` 控制自动学习，`use` 控制回复时推荐。示例继续学黑话，关闭黑话推荐。保存时提交三组完整开关。
+先读 `GET /api/learning-settings`，再用 `POST /api/learning-settings` 保存。Beta RC 有表达 `expression`、黑话 `jargon`、表情包 `sticker`、人物画像 `person` 和记忆 `memory` 五类。`learn` 控制自动学习，`use` 控制回复时推荐。下例只演示关闭黑话推荐，其他项请保留当前值。alpha.24 使用前三组。
 
 ```json
 {
@@ -146,10 +242,96 @@ prev:
     "sticker": {
       "learn": true,
       "use": true
+    },
+    "person": {
+      "learn": true,
+      "use": true
+    },
+    "memory": {
+      "learn": true,
+      "use": true
     }
   }
 }
 ```
+
+## 文字记忆和本地重排
+
+在 Beta RC，按关键词[查当前会话](/memory/#想找回上次说过的事)使用 `GET /api/rooms/<Room ID>/long-term`。可选查询参数有 `q`（搜索文字）、`kind`（如 `timeline`、`social`、`disputed`）、`history=true`（含旧版）。按记录查图谱使用同一路径下的 `/graph`。查询文字和编号放进网址时要编码。查看记录和重建本地索引都不会向模型服务发送查询。
+
+### 给一个会话启用文字向量
+
+部署者先读 `GET /api/rooms/<Room ID>/text-memory`。核对 `life`、`room`、`active` 和接收服务 `service`，从 `status.token` 取当前设置凭据。先在「分工」应用文字向量模型。用户同意[发送这个会话的新资料](/models/#按意思找回文字记忆)后，向同一路径 POST。
+
+```json
+{
+  "life": "<Life ID>",
+  "token": "<Text Memory Token>",
+  "confirm": true,
+  "change": {
+    "action": "enable",
+    "daily_limit": 50
+  }
+}
+```
+
+历史记忆需要另行预览。下例选最近 20 条，使用最新的 `status.token`。
+
+```json
+{
+  "life": "<Life ID>",
+  "token": "<Text Memory Token>",
+  "confirm": false,
+  "change": {
+    "action": "preview",
+    "limit": 20
+  }
+}
+```
+
+核对 `status.preview` 中的数量、字节数和接收方。获得用户对这批记录的确认后，把 `change` 换成 `{"action":"start","limit":20,"receipt":"<Preview Receipt>"}`，使用预览原有的条数、`status.preview.receipt` 和最新凭据，设置 `confirm` 为 `true`。
+
+点「处理下一批」会向 `/api/rooms/<Room ID>/text-memory/step` 逐次提交 `life`、最新 `token` 和 `confirm: true`，不带 `change`。一次点击最多推进 8 项。暂停、失败、额度不足或版本冲突时，先重新读取状态。原会话已授权新消息，不代表旧消息也可以发送。
+
+### 导入本地语义重排文件
+
+这是「本地语义重排 → 导入 JSON」接受的文件内容。先把 `<Your Ranking Name>` 整体换成你取的名字，只用字母、数字、空格、短横线、下划线或点，最多 64 个字符。用 UTF-8 保存，文件最多 8 KiB。
+
+```json
+{
+  "schema": "aionema-local-reranker-v1",
+  "name": "<Your Ranking Name>",
+  "version": 1,
+  "weights": {
+    "bm25": 2,
+    "semantic": 2,
+    "coverage": 3,
+    "neighbors": 1,
+    "channels": 1
+  }
+}
+```
+
+`schema` 保持原样，`version` 是正整数。五个权重依次对应词项相关性、语义相似度、查询词覆盖、相近候选共同覆盖和检索通道支持。每项填 0–100 的整数，至少一项大于 0。先「检查参数」，再决定是否「确认并启用」。
+
+管理台通过 `GET /api/local-reranker` 取 `life` 和 `revision`。预览时 POST 同一路径，在 `change` 中使用 `action: "preview"`，`config` 填上面文件的完整 JSON **字符串**。用户确认后，`action` 改为 `apply`，原样保留 `config`，并附上预览返回的 `preview.sha256` 作为 `change.sha256`。
+
+## 人格与记忆排序
+
+部署者读取 `GET /api/memory-ranker`。检查 `can_change`、`availability` 和 `weights`，从响应复制 `life` 和三个版本号。以下是用户选择[规则微调](/ethos/#人格会改变回忆顺序吗)并确认后，向同一路径提交的示例。
+
+```json
+{
+  "life": "<Life ID>",
+  "version": 0,
+  "model_version": 1,
+  "personality_version": 1,
+  "mode": "rules",
+  "confirm": true
+}
+```
+
+`mode` 可选 `disabled`（默认）、`rules` 和 `observe`。保存后看 `effective` 确认实际生效的模式。`observe` 需要已通过校验的本机排序包和接口返回的匹配 `package_token`。缺少文件或授权时使用基础排序，不能用示例分数代替。
 
 ## 图文记忆和持续人格
 
@@ -204,7 +386,7 @@ prev:
 
 ### 插件版本和数据
 
-**alpha.25 源码版**。先读 `GET /api/plugins?view=installed`，从目标条目取 `key` 和 `version_token`。从[插件详情](/plugins/#先看变化再决定换不换)点「查看更新」时，`POST /api/plugins/review` 可以这样写。
+**Beta RC**。先读 `GET /api/plugins?view=installed`，从目标条目取 `key` 和 `version_token`。从[插件详情](/plugins/#先看变化再决定换不换)点「查看更新」时，`POST /api/plugins/review` 可以这样写。
 
 ```json
 {
@@ -246,7 +428,7 @@ prev:
 
 ### 插件运行状态
 
-**alpha.25 源码版**。部署者在 `GET /api/plugins` 的目标条目里查看 `health` 和 `has_history`。展开[调用与管理记录](/plugins/#命令没反应怎么办)时，向 `POST /api/plugins/history` 提交当前条目的两个字段。
+**Beta RC**。部署者在 `GET /api/plugins` 的目标条目里查看 `health` 和 `has_history`。展开[调用与管理记录](/plugins/#命令没反应怎么办)时，向 `POST /api/plugins/history` 提交当前条目的两个字段。
 
 ```json
 {
@@ -259,9 +441,78 @@ prev:
 
 只有在用户确认重载已启用的插件后，才把 `"action": "reload"` 和 `"confirm": true` 加入上面的对象，向 `POST /api/plugins/manage` 提交。重载后重新读取插件列表。插件数据会保留，在途结果会丢弃。
 
+## Beta RC 适配器
+
+部署者先读 `GET /api/connections`。取顶层 `life` 和 `items` 里对应平台自己的 `version`。以下两个示例只测试连接和账号，测试会联系实际服务。[先核对地址和账号](/platforms/#beta-rc-从适配器连接账号)。
+
+**QQ** 使用 `POST /api/connections/onebot`。`endpoint` 把界面的协议、主机和端口拼在一起。`client_type` 可选 `auto`、`snowluma`、`napcat`、`onebot_v11`。`expected_account` 填机器人 QQ 号或留空。首次连接免密服务时可以省略 `token`。
+
+```json
+{
+  "life": "<Life ID>",
+  "version": 0,
+  "action": "test",
+  "config": {
+    "endpoint": "wss://<Your OneBot Host>:<Your Port>/",
+    "client_type": "auto",
+    "expected_account": "<Your Bot QQ Number>",
+    "token": "<Your OneBot Access Token>",
+    "reconnect_seconds": 5,
+    "media_origins": []
+  }
+}
+```
+
+**Telegram** 使用 `POST /api/connections/telegram`。`token` 用完整 Bot Token。`poll_timeout` 是一次长轮询的等待秒数，`reconnect_seconds` 是断线后重试间隔。
+
+```json
+{
+  "life": "<Life ID>",
+  "version": 0,
+  "action": "test",
+  "config": {
+    "endpoint": "https://api.telegram.org",
+    "token": "<Your Telegram Bot Token>",
+    "poll_timeout": 25,
+    "reconnect_seconds": 5
+  }
+}
+```
+
+测试通过后，核对用户意图。把同一平台的 `action` 改成 `connect` 就会保存并开始连接，`save` 只保存并停用。`reconnect` 或 `disconnect` 只发 `life`、最新 `version` 和 `action`。保存后重新读取账号状态。登记会话是下一步。
+
+## 单个会话的设置
+
+Beta RC 在 `GET /api/rooms/<Room ID>/options` 返回 `version`、`source_version`、`options` 和生效结果 `effective`。从当前响应复制 `options`，只改用户指定的值。下面是群聊示例，向同一路径 POST。
+
+```json
+{
+  "life": "<Life ID>",
+  "version": 0,
+  "source_version": 0,
+  "options": {
+    "alias": "<Your Chat Title>",
+    "pinned": true,
+    "prompt": "<Your Chat Instructions>",
+    "history_limit": 6,
+    "mode": "addressed",
+    "interval_seconds": null,
+    "burst_wait_ms": 1500,
+    "group_daily_limit": null,
+    "quiet_mode": "inherit",
+    "quiet": null,
+    "pause_learning": true
+  }
+}
+```
+
+只有群聊才用 `addressed` 和 `group_daily_limit`。私聊可选 `open`、`silent` 或继承，群聊上限用 `null`。`alias` 和 `pinned` 仅调整本机显示，`prompt` 会提供给模型。`history_limit` 留空继承，填 0 省略近期上下文，最多 12 条。`mode` 的 `addressed` 表示只在被点名或引用时回复。`quiet_mode` 取 `inherit`、`off` 或 `custom`。`pause_learning` 暂停新增学习条目。保存后重读 `effective`，遇到 `409` 重新检查两项版本。
+
+展开「查看过程」时，用该会话里原始提问的完整事件编号作为 `event`，将它按网址查询参数编码，读取 `GET /api/rooms/<Room ID>/turn-trace?event=<Encoded Event ID>`。只在授权范围内查看，缺失的服务说明保持为空。
+
 ## 平台会话和收发权限
 
-下面从 **alpha.25 源码版** 新建 Telegram 私聊开始。`POST /api/rooms` 使用 `state.life` 和 `state.operator.name`。`account` 是机器人账号数字，`conversation` 是对方的聊天 ID，均保留字符串形式。QQ 把 `platform` 改成 `onebot`。群聊用 `direct: false`，论坛话题另填数字字符串 `topic`。
+下面从 **Beta RC** 新建 Telegram 私聊开始。`POST /api/rooms` 使用 `state.life` 和 `state.operator.name`。`account` 是机器人账号数字，`conversation` 是对方的聊天 ID，均保留字符串形式。QQ 把 `platform` 改成 `onebot`。群聊用 `direct: false`，论坛话题另填数字字符串 `topic`。
 
 ```json
 {
@@ -290,7 +541,7 @@ alpha.24 的新建会话没有 `mode`、`life`、`expected_operator` 三项，�
 
 ## 聊天节奏和主动发言
 
-**alpha.25 源码版**。以下各项先 GET 再 POST 同一路径。`/api/rooms/<Room ID>/participation` 的 `configure` 修改全部会话的节奏。例子设为只在点名时回复，等 1.5 秒再发，东八区群聊 22:00 至次日 08:00 保持安静。
+**Beta RC**。以下各项先 GET 再 POST 同一路径。`/api/rooms/<Room ID>/participation` 的 `configure` 修改全部会话的节奏。例子设为只在点名时回复，等 1.5 秒再发，东八区群聊 22:00 至次日 08:00 保持安静。
 
 ```json
 {

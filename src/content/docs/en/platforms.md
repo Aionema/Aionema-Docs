@@ -3,9 +3,34 @@ title: Connect QQ or Telegram
 description: Connect a messaging account, register a chat in the console and check both incoming and outgoing messages.
 ---
 
-[Try a local chat](/en/chat/) and [choose a model](/en/models/). The program needs the account settings at startup. In **New chat**, choose exactly where your bot can participate.
+[Try a local chat](/en/chat/) and [choose a model](/en/models/). If the sidebar has **Adapters**, start below. With the alpha.24 package, go to [account settings at startup](#where-the-account-settings-go).
+
+## Beta RC connect an account
+
+Sign in as the deployer and open **Adapters**. Each platform has one active account. Check the detected bot before selecting chats. Credentials stay on the host. Enter them again after changing the service address.
+
+### QQ with a forward connection
+
+1. Sign your bot into SnowLuma, NapCat or another OneBot v11 client. Enable its **forward WebSocket server** and find the protocol, host, port and access token. Aionema connects to this server.
+2. In **Adapters → QQ · OneBot v11**, choose WS or WSS and fill in `<Your OneBot Host>` and `<Your Port>` separately. Omit the protocol and port from the host field. Within Docker, `127.0.0.1` is the container itself. Choose a host reachable from Aionema.
+3. Start with **Detect automatically** or select your client. Enter the access token. The optional expected QQ ID helps prevent connecting to the wrong account. Click **Test connection**, check the account and click **Save and connect**.
+4. For pictures, open **Advanced → Media sources**. Add one permitted origin per line, including only a scheme, host and optional port.
+
+### Telegram long polling
+
+1. Open **Adapters → Telegram Bot API**. Enter the complete Bot Token and keep `https://api.telegram.org` for the official service. Aionema checks for updates itself. A public callback URL is unnecessary for polling.
+2. Select **Test connection**, verify the account and click **Save and connect**. Testing only checks the service and account. Aionema leaves existing webhooks intact. If one is active, confirm that you want to retire the old receiver before changing delivery methods. Run one poller per bot.
+3. Retry delay defaults to 5 seconds (1–300). Poll timeout defaults to 25 seconds (1–50). To save without starting, choose **Save disabled**.
+
+### Choose the chats to allow
+
+Send a message from a test chat. In **Chat access**, find its pending ID. Unregistered chats appear by ID without storing message text in memory. Click **Add chat**, check the account, chat type and topic, then select **Receive only**. **Send another message after registration.** Once you see it in the right place, allow replies in [Sources & usage](/en/pacing/).
+
+**Disable** keeps the settings. **Reconnect** uses the saved values. Removing console settings restores any older platform settings still present in the environment. [See the adapter JSON](/en/json/#beta-rc-adapters).
 
 ## Where the account settings go
+
+The following HTTP callback instructions cover **alpha.24**. For an account already using WebSocket or polling on Beta RC, skip to [troubleshooting delivery](#verify-both-directions).
 
 Set up just the platform you use. Keep the variable names and replace the placeholders on your own machine.
 
@@ -61,6 +86,6 @@ Set `AIONEMA_TELEGRAM_API_BASE` only for a self-hosted Bot API service.
 
 ## Verify both directions
 
-If no new message appears in the console, check the callback, signing secret, account and conversation ID. If messages arrive without replies, check **Models → Planning & replies**. Without a model, ordinary platform messages can be received and learned locally.
+If no new message appears in the console, check the callback, signing secret, account and conversation ID. If messages arrive without replies, check Planner under **Models → Tasks** on Beta RC or **Models → Planning & replies** on alpha.24. Without a model, ordinary platform messages can be received and learned locally.
 
-On the **alpha.25 source build**, start with **Receive only** and switch to **Send & receive** in [Sources & usage](/en/pacing/). On alpha.24, an added chat can use the current model immediately. Start with a test conversation. If a delivery is unconfirmed, check the platform before resending.
+On the **Beta RC**, start with **Receive only** and switch to **Send & receive** in [Sources & usage](/en/pacing/). On alpha.24, an added chat can use the current model immediately. Start with a test conversation. If a delivery is unconfirmed, check the platform before resending.

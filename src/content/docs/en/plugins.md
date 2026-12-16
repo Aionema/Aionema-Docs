@@ -19,12 +19,12 @@ Installation and configuration apply to all chats. In a fresh chat the counter s
 ## Find more plugins
 
 - **MaiBot.** Sync the MaiBot catalog, filter by source and compatibility, then search by name, author or purpose. Check the supported functions in the details. Review the plugin’s own switches before enabling it. The previous list remains available if a sync fails.
-- **Aionema catalog, alpha.25 source build.** Filter for listed Aionema releases. Install a bundled entry such as `demo.sparkline`, enable it and try `/sparkline 4 7 6 12 10 16`. Sync the Aionema catalog for newer release information.
+- **Aionema catalog, Beta RC.** Filter for listed Aionema releases. Install a bundled entry such as `demo.sparkline`, enable it and try `/sparkline 4 7 6 12 10 16`. Sync the Aionema catalog for newer release information.
 - **A file you have, on builds with embedded runtime support.** Choose **Import native plugin**, select a `.aionema-plugin` file and check the publisher, version and permissions. If an older package is incompatible, ask the author for a matching version.
 
 ## Does the counter survive an update?
 
-The review and data choices below apply to the **alpha.25 source build**. In Starlight, your greeting is a **setting**. The counter in each chat is **plugin data**. They can change independently.
+The review and data choices below apply to the **Beta RC**. In Starlight, your greeting is a **setting**. The counter in each chat is **plugin data**. They can change independently.
 
 | Goal | What to select | Result |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ To permanently delete a retained copy after uninstalling, select it under **Reta
 
 For a missing command, try `/<Plugin ID>:<Command> <Your Input>` to avoid name collisions. Check that the plugin is enabled, dependencies are ready and the chat allows replies. History and model permissions may expose additional content or incur charges.
 
-On the **alpha.25 source build**, the deployer can check what happened to that command.
+On the **Beta RC**, the deployer can check what happened to that command.
 
 1. Open **Plugins → Installed → View details → Health**. Check **Last live call** and **Last failure** against the time you sent the command. Test previews and management actions are recorded separately from live calls.
 2. Expand **Call and management history**, click **Refresh history** and choose **Failures only**. Up to 64 recent entries from the same source can include older versions. Check the version, time and failure reason. Model usage covers only generation requested directly by the plugin.

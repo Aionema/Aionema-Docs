@@ -13,7 +13,7 @@ You can start with the defaults. Enable Ethos5M if you want a local model that u
 
 ## Enable and check
 
-1. Assign a service under **Models → Planning & replies**. Open **Persistent personality → Enable Ethos5M**.
+1. On Beta RC, assign the Planner under **Models → Tasks** and open **Personality & memory**. On alpha.24 choose a service under **Models → Planning & replies**. Open **Persistent personality → Enable Ethos5M**.
 2. Check the bot name, model, sharing scope, download sources and sizes. Allow about 491 MiB for the first download and additional space for unpacking. The files live in the data directory. Confirm and select **Authorize and enable**.
 3. The download continues if you close the progress view. If you switch models, sign out or pause the bot, review the permission again.
 4. Send a new message in an authorized chat. Check the observation count under **Persistent personality**. Expand the state readings and refresh. Refreshing alone sends no messages.
@@ -21,6 +21,20 @@ You can start with the defaults. Enable Ethos5M if you want a local model that u
 Consecutive observations can come from different groups. Use the readings to see what changed. The next reply remains a decision for the chat model.
 
 [See the personality JSON](/en/json/#visual-memory-and-personality).
+
+## Does personality change recall order?
+
+Beta RC ranks by relevance and evidence by default. As the deployer, open **Models → Personality & memory → Personality in memory ranking**.
+
+| Local ranking mode | Effect on replies |
+| --- | --- |
+| Off · Base ranking | The default. Keeps persistent personality settings intact |
+| Rule adjustment | Gently reorders eligible memories based on changes in affect, importance and accessibility. Identity, corrections, dates and commitments keep priority |
+| Observe only | Computes scores locally for inspection. Replies keep the base ranking |
+
+Select a mode and click **Save ranking settings**. Check **Current** for the effective mode. Rule adjustment needs an assigned Planner, Ethos5M and matching observations cached on this device. If a permission or model version changed, reload before choosing again.
+
+**Observe only** also requires separately trained and verified ranking weights and a matching feature manifest. Those trained weights are still pending for this candidate. With Ethos5M and E5 installed, use base ranking or rule adjustment in the meantime. [See the mode JSON](/en/json/#personality-in-memory-ranking).
 
 ## Pause or move
 

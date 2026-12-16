@@ -16,7 +16,7 @@ Start on your own computer. To try the built-in memory example, you can leave th
 
 Choose **a name for your bot** and **a folder for its data**. Aster is the project mascot in the artwork. Replace labels like `<Your Bot Name>` with your own choices, including the angle brackets.
 
-This guide uses the [0.1.0-alpha.24 package](https://github.com/Aionema/Aionema/releases/tag/v0.1.0-alpha.24). Controls marked **alpha.25 source build** are available in the newer code. Check the version in the console sidebar.
+Check the version in the sidebar first. Installation steps use the [alpha.24 package](https://github.com/Aionema/Aionema/releases/tag/v0.1.0-alpha.24). **Beta RC** refers to local candidate `0.1.0-beta.0.rc.1`. If you already have this build, [choose a name or import a backup](/en/chat/#open-the-console), [assign a model](/en/models/#beta-rc-choose-a-model) and [connect an account](/en/platforms/#beta-rc-connect-an-account). Use separate storage for each version.
 
 ## Try a conversation
 
@@ -34,6 +34,6 @@ Stop the program and start the same version with the same folder. If the message
 
 ## Invite your bot to a chat
 
-Add a model in [Models](/en/models/) and select **Use this service**. Ask a new question in the console, then [connect QQ or Telegram](/en/platforms/). Start with one private chat. A group can generate billable model requests even when nobody mentions the bot.
+Open [Models](/en/models/). On alpha.24, select **Use this service**. On Beta RC, test and apply the Planner under **Tasks**. Ask a new question in the console, then [connect QQ or Telegram](/en/platforms/). Start with one private chat. A group can generate billable model requests even when nobody mentions the bot.
 
 Next, [set quiet hours](/en/pacing/) or [check what your bot learned](/en/memory/).

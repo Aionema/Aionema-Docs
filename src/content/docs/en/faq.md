@@ -39,13 +39,17 @@ Running `serve` directly without a data setting uses `aionema-data` in the worki
 | Console works, no incoming platform message | [Callbacks and conversation IDs](/en/platforms/), including account, chat type, topic and signature |
 | Message arrives but gets no reply | Look for **In use** under [Models](/en/models/) and check whether the bot is paused |
 | Saving works, sending fails | Protocol, base URL, model ID, key and quota. Recheck the binding after edits |
-| Only some messages get replies | The alpha.25 [reply log](/en/pacing/) distinguishes silence, quiet hours, limits and rejected delivery |
+| Only some messages get replies | The Beta RC [reply log](/en/pacing/) distinguishes silence, quiet hours, limits and rejected delivery |
 | A button is missing | Check version and account. Some actions require the deployer, an active bot or leaving Research mode |
 | A plugin command is ignored | [Check its status](/en/plugins/) and try the full command name |
 
+## Beta RC receives a message without replying
+
+Check the account and registered chats in **Adapters**. For a pending ID, add the chat first and send a new message. **Receive only** blocks replies. Once sending is allowed, verify the Planner is applied under **Models → Tasks**. Open **View steps** under the message to check model results, tools, silence and delivery confirmation. Check this chat’s own quiet hours too.
+
 ## Usage and pictures
 
-- **Charges without replies.** Deciding to remain silent can involve a model request. Use Receive only on alpha.25 to stop new messages from reaching external services. A temporary pause only affects replies.
+- **Charges without replies.** Deciding to remain silent can involve a model request. Use Receive only on Beta RC to stop new messages from reaching external services. A temporary pause only affects replies.
 - **No image description.** Check static format, size, vision test, applied service, visual consent and remaining quota. Older images require a [separate rebuild](/en/memory/).
 
 ## Before asking for help

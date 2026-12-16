@@ -62,7 +62,7 @@ docker compose run --rm --no-deps --entrypoint sh aionema -c 'test -w /data && t
 
 Continue when you see `READY`. Otherwise check the mount and permissions. If `life.db` or `console.db` exists, [locate the original installation](/en/faq/) first.
 
-On an **alpha.25 source build with first-run naming and its matching Compose file**, you can proceed to step 4 and [name your bot at sign-in](/en/chat/#open-the-console). The file method below works with the alpha.24 release in this guide.
+On the **local Beta RC with its matching Compose file**, you can proceed to step 4 and [name your bot at sign-in](/en/chat/#open-the-console). The file method below works with the alpha.24 release in this guide.
 
 Use the [name form](/en/deploy/#name-your-bot) to save `birth.json` on your computer. Replace the placeholder below with the **full path including the filename**. This one-time command reads your file and writes the name to persistent storage.
 
