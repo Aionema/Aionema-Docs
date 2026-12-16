@@ -2,7 +2,7 @@
 
 [简体中文](https://docs.aionema.chat/) · [English](https://docs.aionema.chat/en/) · [给 AI 助手的部署提示词](public/deploy-prompt.md) · [新建机器人模板](public/birth.json)
 
-这份手册带你给机器人取名、选好数据目录、在浏览器里试聊，再接入 QQ 或 Telegram。已有机器人的用户可以直接查[管理台操作](src/content/docs/chat.md)、[备份与换机](src/content/docs/backup.md)和 [JSON 字段](src/content/docs/json.md)。
+[使用手册](src/content/docs/start.md) · [配置参考](src/content/docs/json.md) · [常见问题](src/content/docs/faq.md) · [关于恒宇](src/content/docs/about.md) · [开源许可](src/content/docs/about/license.md) · [EULA v1.0](src/content/docs/about/eula.md)
 
 This bilingual Astro Starlight site covers setup, everyday use and troubleshooting. Start with the [English quick start](src/content/docs/en/start.md) or look up [the JSON behind the console](src/content/docs/en/json.md).
 
@@ -34,8 +34,9 @@ The site serves static files. Add the custom domain in the Pages project. [Build
 
 ## 更新手册 · Editing
 
-- Keep Chinese guides in [src/content/docs](src/content/docs/) and English guides in [en](src/content/docs/en/) with matching slugs. Keep each installation route linked directly to sign-in.
+- Keep Chinese guides in [src/content/docs](src/content/docs/) and English guides in [en](src/content/docs/en/) with matching slugs. The [navigation tree](src/navigation.mjs) controls the localized sidebar, section order and Markdown index. Each installation method leads to sign-in.
+- Give each topic a short, descriptive title. Keep examples in the body. Map any moved heading in [legacy bookmarks](src/legacy-fragments.json).
 - Check labels and commands against the matching release. Identify features available only in the source build. Use placeholders for user-owned values and keep the mascot out of configuration defaults.
-- The [name form](src/components/BirthFile.astro) creates `birth.json` in the reader’s browser. Keep its template aligned with the [JSON reference](src/content/docs/json.md) and [deployment prompt](public/deploy-prompt.md).
+- The [name form](src/components/BirthFile.astro) creates `birth.json` in the reader’s browser. Keep its template aligned with the [bot initialization reference](src/content/docs/json/bot.md) and [deployment prompt](public/deploy-prompt.md).
 - The build assembles `/llms.txt`, `/llms-full.txt` and `/md/` from the guides. Edit the sources, then rebuild to refresh these generated files.
 - The star emblem and dawn illustration come from the Aionema website. The handbook uses [Astro Starlight](https://starlight.astro.build/) and the repository’s [AGPL-3.0-only license](LICENSE).

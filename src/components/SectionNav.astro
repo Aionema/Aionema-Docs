@@ -1,0 +1,38 @@
+---
+import { paths } from '../navigation.mjs';
+const { locale, entry } = Astro.locals.starlightRoute;
+const en = locale === 'en';
+const slug = entry.id.replace(/^en(?:\/|$)/, '');
+const area = paths.find(p => slug === p.slug || slug.startsWith(p.slug + '/'))?.slug ?? (slug ? 'start' : '');
+const root = en ? '/en/' : '/';
+---
+<nav class="sections" aria-label={en ? 'Documentation sections' : '文档分区'}>
+  {paths.map(item => (
+    <a href={root + item.slug + '/'} aria-current={area === item.slug ? 'true' : undefined}>
+      {en ? item.en : item.label}
+    </a>
+  ))}
+</nav>
+<style>
+  .sections { display: flex; align-items: center; gap: .15rem; }
+  a {
+    flex-shrink: 0;
+    padding: .38rem .72rem;
+    color: var(--sl-color-gray-2);
+    font-size: .94rem;
+    line-height: 1.55;
+    font-weight: 550;
+    text-decoration: none;
+    border-radius: .45rem;
+  }
+  a:hover, a[aria-current] { color: var(--sl-color-text-accent); background: var(--sl-color-accent-low); }
+  @media(min-width: 50rem) and (max-width: 70rem) { a { padding-inline: .42rem; font-size: .87rem; } }
+  @media(max-width: 49.99rem) {
+    .sections { margin-bottom: 1rem; gap: .22rem; flex-wrap: wrap; }
+    a { flex: 1; text-align: center; padding: .5rem .3rem; font-size: .89rem; }
+    :global([lang=en]) a { font-size: .84rem; }
+  }
+  @media(max-width: 23rem) {
+    :global([lang=en]) .sections { display: grid; grid-template-columns: 1fr 1fr; }
+  }
+</style>

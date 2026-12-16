@@ -1,18 +1,15 @@
 ---
-title: Install on a computer
-description: Pick your package, name the bot and keep its data in a folder you choose on Windows, macOS or Linux.
-prev:
-  link: /en/start/
-  label: Quick start
-next:
-  link: /en/chat/
-  label: Sign in and chat
+title: Deployment overview
+description: Choose a package, storage location and bot name.
 ---
 
 import BirthFile from '../../../components/BirthFile.astro';
-import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-## Get the right package
+Choose one installation path. Windows, macOS and Linux have native packages. Docker is also available on hosts that support containers.
+
+[Windows](/en/deploy/windows/) · [macOS](/en/deploy/macos/) · [Linux](/en/deploy/linux/) · [Docker](/en/docker/) · [AI-assisted installation](/en/agent/)
+
+## Package selection
 
 Open **Assets** on the [alpha.24 release](https://github.com/Aionema/Aionema/releases/tag/v0.1.0-alpha.24). Download `SHA256SUMS` and the archive beginning with `aionema-0.1.0-alpha.24-` and ending as shown below.
 
@@ -23,96 +20,22 @@ Open **Assets** on the [alpha.24 release](https://github.com/Aionema/Aionema/rel
 | Intel Mac | About This Mac → Processor | `macos-x86_64.zip` |
 | Linux | `uname -m` prints `x86_64` or `aarch64` | `linux-x86_64.tar.gz` or `linux-arm64.tar.gz` |
 
-In your downloads folder, replace the placeholder with the full filename. Match the 64 hexadecimal digits to the same filename in `SHA256SUMS` before extracting the entire archive. The Source code links contain the project sources.
+## Bot name and data directory
 
-<Tabs>
-<TabItem label="Windows">
-
-```powershell
-Get-FileHash -Algorithm SHA256 ".\<Your Archive>"
-```
-
-</TabItem>
-<TabItem label="macOS">
-
-```sh
-shasum -a 256 "<Your Archive>"
-```
-
-</TabItem>
-<TabItem label="Linux">
-
-```sh
-sha256sum "<Your Archive>"
-```
-
-</TabItem>
-</Tabs>
-
-## Name your bot
-
-For the **local Beta RC**, choose an empty data folder, set `AIONEMA_DATA` and `AIONEMA_LISTEN`, then run `./aionema serve` (`.\aionema.exe serve` on Windows) from the program folder. [Name the bot in the console](/en/chat/#open-the-console) or [preview a previous backup](/en/backup/#beta-rc-import-maibot-at-first-sign-in). Skip the file creation steps below.
+For the **local Beta RC**, choose an empty data folder, set `AIONEMA_DATA` and `AIONEMA_LISTEN`, then run `./aionema serve` (`.\aionema.exe serve` on Windows) from the program folder. [Name the bot in the console](/en/chat/#administrator-sign-in) or [preview a previous backup](/en/backup/maibot/#import-during-initial-setup). Skip the file creation steps below.
 
 **On alpha.24, do this before opening the launcher.** Pick an empty folder you can write to and keep long term, separate from the program. Move the generated `birth.json` there. Check for duplicate filename suffixes or a hidden `.txt` extension.
 
 <BirthFile />
 
-Alternatively, [download the template](/birth.json), edit both names and save as UTF-8. [Read the field guide](/en/json/).
+Alternatively, [download the template](/birth.json), edit both names and save as UTF-8. [Read the field guide](/en/json/bot/).
 
-## Start for the first time
+## First start
 
-Open a terminal in the extracted folder containing `aionema` and `aionema-import`. On Windows, right-click the background and choose **Open in Terminal**. Replace `<Your Data Directory>` with the **full path** to the folder containing only your new `birth.json`. Keep the quotes.
+Place the generated file in the empty data directory. Use the first-start commands for your system once.
 
-<Tabs syncKey="os">
-<TabItem label="Windows">
+[Windows](/en/deploy/windows/) · [macOS](/en/deploy/macos/) · [Linux](/en/deploy/linux/) · [Docker](/en/docker/) · [AI-assisted installation](/en/agent/)
 
-```powershell
-$env:AIONEMA_DATA = "<Your Data Directory>"
-$env:AIONEMA_LISTEN = "127.0.0.1:8787"
-.\aionema-import.exe init "$env:AIONEMA_DATA\life.db" "$env:AIONEMA_DATA\birth.json"
-if ($LASTEXITCODE -eq 0) { .\aionema.exe serve }
-```
+## Stop and restart
 
-</TabItem>
-<TabItem label="macOS / Linux">
-
-```sh
-export AIONEMA_DATA="<Your Data Directory>"
-export AIONEMA_LISTEN="127.0.0.1:8787"
-./aionema-import init "$AIONEMA_DATA/life.db" "$AIONEMA_DATA/birth.json" &&
-  ./aionema serve
-```
-
-</TabItem>
-</Tabs>
-
-A `life` ID and `staged` confirm that your chosen name was saved. The server then prints **First administrator token** and the console address. Save the token in a password manager and keep this terminal open. Visit [http://127.0.0.1:8787/](http://127.0.0.1:8787/) to [sign in and chat](/en/chat/). If the port is taken, use a free one in both places.
-
-If `life.db` already exists, use the restart instructions. Editing `birth.json` does not rename an existing bot. Some older messages use a fixed greeting. Check the sidebar for the saved name and ID.
-
-## Start again
-
-Press **Ctrl+C** in the running terminal to stop. When opening a new terminal, set the **same path** again. You can save the startup commands locally without any credentials.
-
-<Tabs syncKey="os">
-<TabItem label="Windows">
-
-```powershell
-$env:AIONEMA_DATA = "<Your Data Directory>"
-$env:AIONEMA_LISTEN = "127.0.0.1:8787"
-if (Test-Path -LiteralPath "$env:AIONEMA_DATA\life.db") { .\aionema.exe serve }
-```
-
-</TabItem>
-<TabItem label="macOS / Linux">
-
-```sh
-export AIONEMA_DATA="<Your Data Directory>"
-export AIONEMA_LISTEN="127.0.0.1:8787"
-test -f "$AIONEMA_DATA/life.db" && ./aionema serve
-```
-
-</TabItem>
-</Tabs>
-
-If nothing happens, check the path. To open a browser automatically, replace `serve` with `launch` **in the terminal with the same settings**. Double-clicking a launcher without `AIONEMA_DATA` uses a version-specific system folder. [Find your data](/en/faq/)
+Stop the native program with **Ctrl+C** or use `docker compose stop` for containers. Restart the same version with the original folder or mount, skipping initialization. Check the original ID and chats.

@@ -1,18 +1,20 @@
 ---
 import { Icon } from '@astrojs/starlight/components';
+import SectionNav from './SectionNav.astro';
 const en = Astro.locals.starlightRoute.locale === 'en';
-const pages = [
-  ['deploy', 'laptop', '在电脑上安装', '选系统、起名字，选好聊天记录放在哪儿。', 'Install on a computer', 'Choose a system, a name and a home for your files.'],
-  ['docker', 'server', '用 Docker 运行', '挂载数据目录，确认重启后还能接着聊。', 'Run with Docker', 'Mount your data and check that it survives a restart.'],
-  ['agent', 'document', '让 AI 帮我装', '复制一句话，先检查电脑再安装。', 'Ask an AI to install it', 'Copy a prompt that checks the machine and asks first.'],
-  ['models', 'setting', '接入聊天模型', '对照管理台填好地址、密钥和模型 ID。', 'Connect a model', 'Match the address, key and model ID to the fields you see.'],
-  ['platforms', 'comment', '接入 QQ 或 Telegram', '选一个私聊试发消息，再把机器人带进群。', 'Connect QQ or Telegram', 'Try a private chat before inviting your bot to a group.'],
-  ['memory', 'open-book', '教它记住一句话', '看看它学到了什么，找回原话，改掉记错的地方。', 'Teach it a phrase', 'Look up a memory, check its source and fix mistakes.'],
-] as const;
 const root = en ? '/en/' : '/';
+const entries = [
+  ['deploy', 'laptop', '安装与部署', 'Windows、macOS、Linux、Docker 和 AI 辅助部署。', 'Installation', 'Windows, macOS, Linux, Docker and AI-assisted setup.'],
+  ['config', 'setting', '配置', '设置机器人名称、模型服务、学习偏好和记忆权限。', 'Configuration', 'Set a name, models, learning preferences and memory permissions.'],
+  ['platforms', 'comment', '接入平台', '连接 QQ 或 Telegram，登记群聊和私聊。', 'Messaging platforms', 'Connect QQ or Telegram and register group or direct chats.'],
+  ['memory', 'open-book', '功能', '查看长期记忆和图文记录，设置聊天节奏与持续人格。', 'Features', 'Explore memory, picture search, chat pacing and personality.'],
+  ['plugins', 'puzzle', '插件', '安装和授权插件，检查更新，管理插件数据。', 'Plugins', 'Install plugins, grant permissions and manage updates and data.'],
+  ['chat', 'window', 'WebUI 管理台', '登录管理台，管理会话、调用记录、备份与迁移。', 'Web UI', 'Sign in, manage chats, check calls and move your bot.'],
+] as const;
 ---
-<nav class="directory not-content" aria-label={en ? 'Popular guides' : '常用指南'}>
-  {pages.map(([slug, icon, title, description, name, summary]) => (
+<div class="md:sl-hidden not-content"><SectionNav /></div>
+<nav class="directory not-content" aria-label={en ? 'Handbook' : '手册目录'}>
+  {entries.map(([slug, icon, title, description, name, summary]) => (
     <a href={root + slug + '/'}>
       <Icon name={icon} size="1.45rem" />
       <strong>{en ? name : title}</strong>

@@ -1,0 +1,252 @@
+{
+  "/start/": {
+    "第一步选一种装法": "/start/#部署方式",
+    "第二步在浏览器聊两句": "/start/#本机试聊",
+    "第三步让它加入你的聊天": "/start/#模型与平台接入"
+  },
+  "/agent/": {
+    "你来决定的三件事": "/agent/#安装前确认",
+    "装好后怎么验收": "/agent/#验证与排错"
+  },
+  "/deploy/": {
+    "下载适合你的包": "/deploy/#安装包选择",
+    "给机器人起名": "/deploy/#机器人名称与数据目录",
+    "第一次启动": "/deploy/#首次启动",
+    "下次怎么打开": "/deploy/#停止与重启"
+  },
+  "/docker/": {
+    "1-准备独立的安装目录": "/docker/#环境与项目目录",
+    "2-选一种存储方式": "/docker/#数据目录与命名卷",
+    "3-检查再创建": "/docker/#挂载检查与初始化",
+    "4-启动和检查": "/docker/#启动与持久化验证"
+  },
+  "/chat/": {
+    "进入管理台": "/chat/#管理员登录",
+    "选中聊天的地方": "/webui/chats/#创建与切换会话",
+    "beta-rc-的对话设置": "/webui/chats/#会话专属设置",
+    "一条消息经过了哪些步骤": "/webui/history/#模型与工具调用",
+    "看它想起了什么": "/webui/history/#回忆过程与引用",
+    "这些设置会影响谁": "/config/#设置的生效范围",
+    "语言和外观": "/webui/settings/#语言与外观",
+    "和另一位管理员分开登录": "/webui/settings/#管理员令牌"
+  },
+  "/models/": {
+    "beta-rc-在管理台选模型": "/models/#beta-rc-供应商与模型库",
+    "要单独选回复模型吗": "/models/#规划与回复分工",
+    "怎样请求推理摘要": "/models/parameters/#推理摘要",
+    "把服务商给的信息填到哪里": "/models/#alpha24-模型服务",
+    "确认能聊起来": "/models/#连接验证与排错",
+    "回复太长太慢怎么调": "/models/parameters/#参数范围与优先级",
+    "给看图和找图选模型": "/config/memory/#视觉与向量模型",
+    "按意思找回文字记忆": "/config/memory/#文字语义记忆",
+    "以前的对话怎么补进来": "/config/memory/#历史记忆补建",
+    "在本机调整搜索结果顺序": "/config/memory/#本地语义重排",
+    "比较切换和回退": "/models/#模型比较与回退"
+  },
+  "/platforms/": {
+    "beta-rc-从适配器连接账号": "/platforms/#beta-rc-适配器",
+    "qq-正向连接": "/platforms/qq/#beta-rc-正向-websocket",
+    "telegram-长轮询": "/platforms/telegram/#beta-rc-长轮询",
+    "指定允许聊天的地方": "/platforms/#会话登记与授权",
+    "账号信息填在哪里": "/platforms/#alpha24-环境变量",
+    "qq--onebot-v11": "/platforms/qq/#alpha24-http-回调",
+    "telegram": "/platforms/telegram/#alpha24-webhook",
+    "收得到为什么不回": "/platforms/#收发验证与排错"
+  },
+  "/pacing/": {
+    "只改一个会话": "/pacing/#单个会话的回复规则",
+    "改一个群或私聊的权限": "/webui/access/#会话收发权限",
+    "群里少说一点晚上安静一点": "/pacing/#全局回复间隔与免打扰",
+    "约好时间再跟进": "/initiative/#跟进与开场设置",
+    "查一条消息为什么没发": "/webui/history/#发言记录与投递结果"
+  },
+  "/memory/": {
+    "想找回上次说过的事": "/memory/#搜索与版本历史",
+    "改之前先选对入口": "/webui/memory/#记忆检修与独立实验",
+    "永久擦除一条来源": "/webui/memory/#永久擦除来源",
+    "它从哪儿学来这句话": "/memory/#回答依据与学习目录",
+    "想留下旧记录又不想继续学": "/config/memory/#自动学习与回复推荐",
+    "更正一句话或者只留在原来的群": "/webui/memory/#更正与共享授权",
+    "让机器人看懂一张图": "/memory/images/#图片识别与授权",
+    "找旧图和修正错字": "/memory/images/#图片搜索与纠错"
+  },
+  "/plugins/": {
+    "先试一个自带的插件": "/plugins/#安装与启用",
+    "找更多插件": "/plugins/#插件来源与兼容性",
+    "更新或回退以后计数还在吗": "/plugins/manage/#版本与数据保留",
+    "先看变化再决定换不换": "/plugins/manage/#更新与回退",
+    "重装时找回数据": "/plugins/manage/#卸载与恢复",
+    "命令没反应怎么办": "/plugins/manage/#调用记录与故障排查"
+  },
+  "/ethos/": {
+    "要不要打开": "/ethos/#人格状态与聊天模型",
+    "开启和检查": "/ethos/#启用与状态检查",
+    "人格会改变回忆顺序吗": "/ethos/#人格与记忆排序",
+    "暂停或换机器": "/ethos/#停用与迁移"
+  },
+  "/backup/": {
+    "选合适的保存方法": "/backup/#备份方式",
+    "备份整台机器的设置": "/backup/#完整备份",
+    "在管理台换机": "/backup/#生命档案导出与恢复",
+    "beta-rc-第一次打开时导入-maibot": "/backup/maibot/#首次创建时导入备份",
+    "从-maibot-导入旧资料": "/backup/maibot/#向已有机器人导入资料"
+  },
+  "/faq/": {
+    "打不开管理台": "/faq/setup/#管理台无法访问",
+    "找不到令牌": "/faq/setup/#找不到管理员令牌",
+    "聊天记录不见了": "/faq/data/#重启后缺少聊天记录",
+    "机器人不回消息": "/faq/chat/#消息收发异常",
+    "beta-rc-收到了消息却没回复": "/faq/chat/#beta-rc-未回复已接收的消息",
+    "用量和图片": "/faq/models/#调用费用与图片识别",
+    "提问前准备什么": "/faq/#反馈问题"
+  },
+  "/json/": {
+    "先看这项设置存在哪里": "/json/#配置存储位置",
+    "看一次真实的保存过程": "/json/#从浏览器核对请求",
+    "给助手的读写顺序": "/json/#登录读取与保存",
+    "新建机器人": "/json/bot/#新建机器人",
+    "从-maibot-备份创建": "/json/bot/#导入-maibot-备份",
+    "beta-rc-供应商模型库和分工": "/json/models/#供应商模型库与分工",
+    "模型服务与首次使用": "/json/models/#alpha24-服务与首次绑定",
+    "任务参数和模型分工": "/json/parameters/#任务参数与试测",
+    "推理摘要": "/json/parameters/#推理摘要",
+    "学习设置": "/json/memory/#学习设置",
+    "文字记忆和本地重排": "/json/memory/#长期记忆查询",
+    "给一个会话启用文字向量": "/json/memory/#文字向量与历史补建",
+    "导入本地语义重排文件": "/json/memory/#本地重排文件",
+    "人格与记忆排序": "/json/visual/#人格与记忆排序",
+    "图文记忆和持续人格": "/json/visual/#图文记忆和持续人格",
+    "插件设置": "/json/plugins/#插件配置",
+    "插件版本和数据": "/json/plugins/#版本与数据保留",
+    "插件运行状态": "/json/plugins/#运行状态",
+    "beta-rc-适配器": "/json/platforms/#适配器连接",
+    "单个会话的设置": "/json/chats/#单个会话的设置",
+    "平台会话和收发权限": "/json/platforms/#平台会话与权限",
+    "聊天节奏和主动发言": "/json/chats/#聊天节奏与主动发言"
+  },
+  "/en/start/": {
+    "pick-an-install-method": "/en/start/#installation-methods",
+    "try-a-conversation": "/en/start/#local-chat-test",
+    "invite-your-bot-to-a-chat": "/en/start/#models-and-platforms"
+  },
+  "/en/agent/": {
+    "three-choices-are-yours": "/en/agent/#installation-choices",
+    "check-the-result": "/en/agent/#verification-and-troubleshooting"
+  },
+  "/en/deploy/": {
+    "get-the-right-package": "/en/deploy/#package-selection",
+    "name-your-bot": "/en/deploy/#bot-name-and-data-directory",
+    "start-for-the-first-time": "/en/deploy/#first-start",
+    "start-again": "/en/deploy/#stop-and-restart"
+  },
+  "/en/docker/": {
+    "1-prepare-a-separate-project": "/en/docker/#environment-and-project-directory",
+    "2-choose-one-storage-method": "/en/docker/#bind-mounts-and-named-volumes",
+    "3-check-storage-and-create-the-bot": "/en/docker/#storage-checks-and-initialization",
+    "4-start-and-verify": "/en/docker/#startup-and-persistence-checks"
+  },
+  "/en/chat/": {
+    "open-the-console": "/en/chat/#administrator-sign-in",
+    "choose-a-conversation": "/en/webui/chats/#create-and-switch-chats",
+    "beta-rc-chat-settings": "/en/webui/chats/#chat-specific-settings",
+    "follow-one-message": "/en/webui/history/#model-and-tool-calls",
+    "see-what-the-bot-recalled": "/en/webui/history/#memory-recall-and-citations",
+    "who-sees-each-change": "/en/config/#settings-and-scope",
+    "language-and-appearance": "/en/webui/settings/#language-and-appearance",
+    "give-each-administrator-a-separate-login": "/en/webui/settings/#administrator-tokens"
+  },
+  "/en/models/": {
+    "beta-rc-choose-a-model": "/en/models/#beta-rc-providers-and-model-library",
+    "do-i-need-a-separate-replyer": "/en/models/#planner-and-replyer",
+    "request-a-reasoning-summary": "/en/models/parameters/#reasoning-summaries",
+    "fill-in-the-form": "/en/models/#model-services-in-alpha24",
+    "verify-the-connection": "/en/models/#connection-checks-and-troubleshooting",
+    "adjust-length-and-response-time": "/en/models/parameters/#parameter-ranges-and-precedence",
+    "choose-a-model-for-pictures-and-search": "/en/config/memory/#vision-and-embeddings",
+    "find-text-by-meaning": "/en/config/memory/#semantic-text-memory",
+    "include-earlier-records": "/en/config/memory/#indexing-earlier-memories",
+    "adjust-search-order-locally": "/en/config/memory/#local-semantic-reranking",
+    "compare-switch-and-roll-back": "/en/models/#model-comparison-and-rollback"
+  },
+  "/en/platforms/": {
+    "beta-rc-connect-an-account": "/en/platforms/#adapters-in-beta-rc",
+    "qq-with-a-forward-connection": "/en/platforms/qq/#forward-websocket-on-beta-rc",
+    "telegram-long-polling": "/en/platforms/telegram/#long-polling-on-beta-rc",
+    "choose-the-chats-to-allow": "/en/platforms/#chat-registration-and-permissions",
+    "where-the-account-settings-go": "/en/platforms/#environment-variables-on-alpha24",
+    "qq-with-onebot-v11": "/en/platforms/qq/#http-callbacks-on-alpha24",
+    "telegram": "/en/platforms/telegram/#webhooks-on-alpha24",
+    "verify-both-directions": "/en/platforms/#delivery-checks-and-troubleshooting"
+  },
+  "/en/pacing/": {
+    "adjust-a-single-chat": "/en/pacing/#per-chat-reply-rules",
+    "change-one-chats-access": "/en/webui/access/#chat-permissions",
+    "a-quieter-group-and-a-quiet-night": "/en/pacing/#reply-intervals-and-quiet-hours",
+    "follow-up-later": "/en/initiative/#follow-ups-and-openings",
+    "trace-a-missing-reply": "/en/webui/history/#reply-log-and-delivery-status"
+  },
+  "/en/memory/": {
+    "find-something-you-discussed-earlier": "/en/memory/#search-and-version-history",
+    "choose-where-edits-go": "/en/webui/memory/#live-edits-and-isolated-experiments",
+    "permanently-erase-a-source": "/en/webui/memory/#permanent-source-erasure",
+    "where-did-that-phrase-come-from": "/en/memory/#reply-sources-and-learning-records",
+    "keep-existing-records-and-stop-learning-new-ones": "/en/config/memory/#automatic-learning-and-reply-suggestions",
+    "correct-a-message-or-keep-it-in-its-original-chat": "/en/webui/memory/#corrections-and-sharing-permissions",
+    "let-the-bot-read-a-picture": "/en/memory/images/#image-recognition-and-permissions",
+    "search-and-correct-pictures": "/en/memory/images/#image-search-and-corrections"
+  },
+  "/en/plugins/": {
+    "try-a-bundled-plugin": "/en/plugins/#installation-and-activation",
+    "find-more-plugins": "/en/plugins/#sources-and-compatibility",
+    "does-the-counter-survive-an-update": "/en/plugins/manage/#versions-and-retained-data",
+    "check-what-will-change": "/en/plugins/manage/#updates-and-rollback",
+    "restore-data-when-reinstalling": "/en/plugins/manage/#uninstall-and-restore",
+    "when-a-command-gets-no-reply": "/en/plugins/manage/#call-history-and-troubleshooting"
+  },
+  "/en/ethos/": {
+    "should-i-turn-it-on": "/en/ethos/#personality-state-and-the-chat-model",
+    "enable-and-check": "/en/ethos/#activation-and-status",
+    "does-personality-change-recall-order": "/en/ethos/#personality-and-memory-ranking",
+    "pause-or-move": "/en/ethos/#disabling-and-moving"
+  },
+  "/en/backup/": {
+    "choose-the-right-method": "/en/backup/#backup-options",
+    "back-up-local-settings": "/en/backup/#full-installation-backup",
+    "move-in-the-console": "/en/backup/#life-archive-export-and-restore",
+    "beta-rc-import-maibot-at-first-sign-in": "/en/backup/maibot/#import-during-initial-setup",
+    "bring-in-maibot-records": "/en/backup/maibot/#import-into-an-existing-bot"
+  },
+  "/en/faq/": {
+    "console-unavailable": "/en/faq/setup/#console-unavailable",
+    "missing-token": "/en/faq/setup/#missing-administrator-token",
+    "missing-history": "/en/faq/data/#missing-history-after-restart",
+    "no-replies": "/en/faq/chat/#message-delivery-problems",
+    "beta-rc-receives-a-message-without-replying": "/en/faq/chat/#incoming-messages-without-replies-on-beta-rc",
+    "usage-and-pictures": "/en/faq/models/#model-charges-and-image-recognition",
+    "before-asking-for-help": "/en/faq/#reporting-an-issue"
+  },
+  "/en/json/": {
+    "where-each-setting-lives": "/en/json/#where-settings-are-stored",
+    "follow-one-save-in-the-browser": "/en/json/#inspect-browser-requests",
+    "read-and-write-order-for-assistants": "/en/json/#sign-in-reads-and-writes",
+    "create-a-bot": "/en/json/bot/#create-a-bot",
+    "create-from-a-maibot-backup": "/en/json/bot/#import-a-maibot-backup",
+    "beta-rc-providers-models-and-roles": "/en/json/models/#providers-models-and-roles",
+    "save-and-select-a-model": "/en/json/models/#service-profiles-and-first-assignment-on-alpha24",
+    "parameters-and-model-tasks": "/en/json/parameters/#task-parameters-and-tests",
+    "reasoning-summary": "/en/json/parameters/#reasoning-summary",
+    "learning-settings": "/en/json/memory/#learning-settings",
+    "text-memory-and-local-reranking": "/en/json/memory/#long-term-memory-queries",
+    "enable-text-embeddings-in-one-chat": "/en/json/memory/#text-embeddings-and-historical-indexing",
+    "import-a-local-reranking-file": "/en/json/memory/#local-reranking-file",
+    "personality-in-memory-ranking": "/en/json/visual/#personality-in-memory-ranking",
+    "visual-memory-and-personality": "/en/json/visual/#visual-memory-and-personality",
+    "plugin-settings": "/en/json/plugins/#plugin-settings",
+    "plugin-versions-and-data": "/en/json/plugins/#versions-and-data-retention",
+    "plugin-health": "/en/json/plugins/#plugin-health",
+    "beta-rc-adapters": "/en/json/platforms/#adapter-connections",
+    "settings-for-one-chat": "/en/json/chats/#settings-for-one-chat",
+    "channels-and-access": "/en/json/platforms/#channels-and-permissions",
+    "pacing-and-proactive-messages": "/en/json/chats/#pacing-and-proactive-messages"
+  }
+}

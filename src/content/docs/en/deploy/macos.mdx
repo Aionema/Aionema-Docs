@@ -1,0 +1,59 @@
+---
+title: macOS installation
+description: Verify the package, initialize storage and start Aionema on macOS.
+---
+
+import BirthFile from '../../../../components/BirthFile.astro';
+
+These commands use the native alpha.24 package. For an existing Beta RC build, follow [first-run setup](/en/config/bot/).
+
+## Download and verification
+
+Open **Apple menu → About This Mac**. Use `macos-arm64.zip` on Apple silicon or `macos-x86_64.zip` on Intel. Open **Assets** on the [alpha.24 release](https://github.com/Aionema/Aionema/releases/tag/v0.1.0-alpha.24). Download `SHA256SUMS` and the archive beginning with `aionema-0.1.0-alpha.24-` and ending as shown below.
+
+In your downloads folder, replace the placeholder with the full filename. Match the 64 hexadecimal digits to the same filename in `SHA256SUMS` before extracting the entire archive. The Source code links contain the project sources.
+
+```sh
+shasum -a 256 "<Your Archive>"
+```
+
+## Data folder and bot name
+
+**On alpha.24, do this before opening the launcher.** Pick an empty folder you can write to and keep long term, separate from the program. Move the generated `birth.json` there. Check for duplicate filename suffixes or a hidden `.txt` extension.
+
+<BirthFile />
+
+Alternatively, [download the template](/birth.json), edit both names and save as UTF-8. [Read the field guide](/en/json/bot/).
+
+## First start
+
+Open a terminal in the extracted program folder. Replace `<Your Data Directory>` with the absolute path and keep the quotes. Check that the folder contains only your prepared `birth.json`. If `life.db` already exists, skip to the restart instructions.
+
+```sh
+export AIONEMA_DATA="<Your Data Directory>"
+export AIONEMA_LISTEN="127.0.0.1:8787"
+./aionema-import init "$AIONEMA_DATA/life.db" "$AIONEMA_DATA/birth.json" &&
+  ./aionema serve
+```
+
+A `life` ID and `staged` confirm that your chosen name was saved. The server then prints **First administrator token** and the console address. Save the token in a password manager and keep this terminal open. Visit [http://127.0.0.1:8787/](http://127.0.0.1:8787/) to [sign in and chat](/en/chat/). If the port is taken, use a free one in both places.
+
+If `life.db` already exists, use the restart instructions. Editing `birth.json` does not rename an existing bot. Some older messages use a fixed greeting. Check the sidebar for the saved name and ID.
+
+## Stop and restart
+
+Press **Ctrl+C** in the running terminal to stop. When opening a new terminal, set the **same path** again. You can save the startup commands locally without any credentials.
+
+```sh
+export AIONEMA_DATA="<Your Data Directory>"
+export AIONEMA_LISTEN="127.0.0.1:8787"
+test -f "$AIONEMA_DATA/life.db" && ./aionema serve
+```
+
+If nothing happens, check the path. To open a browser automatically, replace `serve` with `launch` **in the terminal with the same settings**. Double-clicking a launcher without `AIONEMA_DATA` uses a version-specific system folder. [Find your data](/en/faq/data/)
+
+## Verification and troubleshooting
+
+With the same port setting, run `./aionema health`. Look for `Aionema is ready`, then sign in and check the bot name and chat.
+
+[Sign in](/en/chat/) · [Troubleshoot startup](/en/faq/setup/) · [Find existing data](/en/faq/data/)

@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
-const group = (label, en, items) => ({ label, translations: { en }, items, collapsed: true });
+import { sections } from './src/navigation.mjs';
 
 export default defineConfig({
   site: 'https://docs.aionema.chat',
@@ -17,18 +17,15 @@ export default defineConfig({
         en: { label: 'English', lang: 'en' },
       },
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/Aionema/Aionema' }],
+      routeMiddleware: './src/routeData.ts',
       components: {
+        Sidebar: './src/components/GuideSidebar.astro',
         SocialIcons: './src/components/Shortcuts.astro',
         PageTitle: './src/components/GuideTitle.astro',
       },
       expressiveCode: { defaultProps: { wrap: true } },
       customCss: ['./src/styles/manual.css'],
-      sidebar: [
-        group('开始使用', 'Get started', ['start', 'deploy', 'docker', 'agent']),
-        group('WebUI 管理台', 'Web UI', ['chat', 'models', 'platforms', 'pacing']),
-        group('日常使用', 'Everyday use', ['memory', 'ethos', 'plugins', 'backup']),
-        group('查找答案', 'Reference', ['faq', 'json']),
-      ],
+      sidebar: sections,
     }),
   ],
 });

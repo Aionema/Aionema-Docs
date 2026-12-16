@@ -4,15 +4,15 @@ const en = Astro.locals.starlightRoute.locale === 'en';
 ---
 <section class="birth not-content" data-template={JSON.stringify(template)} aria-label={en ? 'Create birth.json' : '生成 birth.json'}>
   <label>
-    {en ? 'Bot name' : '你想怎么称呼它？'}
+    {en ? 'Bot name' : '机器人名称'}
     <input required autocomplete="off" placeholder={template.name} data-bot />
   </label>
   <label>
-    {en ? 'First chat' : '第一个本机会话叫什么？'}
+    {en ? 'First chat' : '初始会话名称'}
     <input required autocomplete="off" placeholder={template.grants[0].scope.conversation} data-chat />
   </label>
   <a aria-disabled="true" download="birth.json">{en ? 'Save birth.json' : '保存 birth.json'}</a>
-  <small>{en ? 'Enter both names. Your browser creates this file locally.' : '填完两项就能保存。名字只在这个浏览器里处理。'}</small>
+  <small>{en ? 'Enter both names. Your browser creates this file locally.' : '填写两项后即可保存。文件由浏览器在本地生成。'}</small>
 </section>
 <script>
   for (const section of document.querySelectorAll<HTMLElement>('.birth[data-template]')) {

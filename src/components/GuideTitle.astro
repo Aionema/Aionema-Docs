@@ -1,12 +1,39 @@
 ---
+import redirects from '../legacy-fragments.json';
+import { paths } from '../navigation.mjs';
+import type { StarlightRouteData } from '@astrojs/starlight/route-data';
 import PageTitle from '@astrojs/starlight/components/PageTitle.astro';
 const { entry, locale, hasSidebar } = Astro.locals.starlightRoute;
 const en = locale === 'en';
+const oldLinks = (redirects as Record<string, Record<string, string>>)[Astro.url.pathname];
+type Item = StarlightRouteData['sidebar'][number];
+const active = (item: Item): boolean => item.type === 'link' ? item.isCurrent : item.entries.some(active);
+const current = Astro.locals.starlightRoute.sidebar.find(active);
+const section = paths.find(p => entry.id.replace(/^en\//, '').split('/')[0] === p.slug) || paths[0];
 const body = (entry.body || '').replace(/\]\([^)]+\)/g, ']').replace(/^import .*$/gm, '');
 const han = body.match(/\p{Script=Han}/gu)?.length || 0;
 const words = body.match(/[A-Za-z0-9][\w.-]*/g)?.length || 0;
 const minutes = Math.max(1, Math.ceil(han / 350 + words / 220));
 ---
+<!-- Preserve bookmarks to sections that moved to a different article. -->
+{oldLinks && <script is:inline define:vars={{ oldLinks }}>
+  (() => {
+    const followBookmark = () => {
+      let key;
+      try { key = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+      if (Object.hasOwn(oldLinks, key)) location.replace(oldLinks[key]);
+    };
+    followBookmark();
+    window.addEventListener('hashchange', followBookmark);
+  })();
+</script>}
+{hasSidebar && current && (
+  <nav class="crumbs" data-pagefind-ignore aria-label={en ? 'Breadcrumb' : '当前位置'}>
+    <a href={(en ? '/en/' : '/') + section.slug + '/'}>{en ? section.en : section.label}</a>
+    <span aria-hidden="true">/</span>
+    <span>{current.label}</span>
+  </nav>
+)}
 <PageTitle />
 {hasSidebar && (
   <div class="guide-tools" data-pagefind-ignore>
@@ -33,6 +60,10 @@ const minutes = Math.max(1, Math.ceil(han / 350 + words / 220));
   }
 </script>
 <style>
+  .crumbs { margin-top: .75rem; display: flex; align-items: center; gap: .6rem; color: var(--sl-color-gray-3); font-size: .86rem; }
+  .crumbs a { color: var(--sl-color-text-accent); text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; }
+  .crumbs + :global(h1) { margin-top: .65rem; }
   .guide-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1.1rem; margin-block: .8rem 0; color: var(--sl-color-gray-3); font-size: .865rem; }
   a, button { color: var(--sl-color-text-accent); text-decoration: none; }
   button { cursor: pointer; font: inherit; background: none; border: 0; padding: 0; }

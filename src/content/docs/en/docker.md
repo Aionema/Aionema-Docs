@@ -1,17 +1,11 @@
 ---
-title: Install with Docker
-description: Choose a host folder or named volume, check the mount at /data and verify that chats survive a restart.
-prev:
-  link: /en/start/
-  label: Quick start
-next:
-  link: /en/chat/
-  label: Sign in and chat
+title: Docker installation
+description: Configure persistent storage, create the bot and verify a Docker Compose restart.
 ---
 
 Use a **host folder** to put your data on a particular disk. Use a **named volume** to let Docker manage the storage. In either case the container writes to `/data`.
 
-## 1. Prepare a separate project
+## Environment and project directory
 
 Start Docker with Compose and install Git. The first two commands should show the server and Compose versions. This guide pins the same alpha.24 version as the [desktop guide](/en/deploy/).
 
@@ -31,7 +25,7 @@ AIONEMA_PORT=8787
 
 Keep this file and run the remaining commands in this directory. Changing the project name can select a different volume.
 
-## 2. Choose one storage method
+## Bind mounts and named volumes
 
 **Host folder.** Create an empty, dedicated folder. Save this as `compose.override.yaml` next to `compose.yaml`. Replace `source` with the absolute path. Windows paths can use forward slashes. Keep `target: /data`.
 
@@ -50,7 +44,7 @@ The container runs as user and group `10001:10001`. On Linux, grant this user wr
 
 **Named volume.** Keep the supplied `life-data:/data` and skip the override file. Record your project and volume names for backups.
 
-## 3. Check storage and create the bot
+## Storage checks and initialization
 
 Before adding credentials, run `docker compose config`. Check that the only mount targeting `/data` has the source you selected and the host port binds to `127.0.0.1`. Then run the following.
 
@@ -60,19 +54,19 @@ docker compose build aionema
 docker compose run --rm --no-deps --entrypoint sh aionema -c 'test -w /data && test ! -e /data/life.db && test ! -e /data/console.db && echo READY'
 ```
 
-Continue when you see `READY`. Otherwise check the mount and permissions. If `life.db` or `console.db` exists, [locate the original installation](/en/faq/) first.
+Continue when you see `READY`. Otherwise check the mount and permissions. If `life.db` or `console.db` exists, [locate the original installation](/en/faq/data/) first.
 
-On the **local Beta RC with its matching Compose file**, you can proceed to step 4 and [name your bot at sign-in](/en/chat/#open-the-console). The file method below works with the alpha.24 release in this guide.
+On the **local Beta RC with its matching Compose file**, you can proceed to [startup and persistence checks](#startup-and-persistence-checks) and [name your bot at sign-in](/en/chat/#administrator-sign-in). The file method below works with the alpha.24 release in this guide.
 
-Use the [name form](/en/deploy/#name-your-bot) to save `birth.json` on your computer. Replace the placeholder below with the **full path including the filename**. This one-time command reads your file and writes the name to persistent storage.
+Use the [name form](/en/deploy/#bot-name-and-data-directory) to save `birth.json` on your computer. Replace the placeholder below with the **full path including the filename**. This one-time command reads your file and writes the name to persistent storage.
 
 ```sh
 docker compose run --rm --no-deps -v "<Your Absolute Path to birth.json>:/tmp/birth.json:ro" --entrypoint aionema-import aionema init /data/life.db /tmp/birth.json
 ```
 
-## 4. Start and verify
+## Startup and persistence checks
 
-Once you see a `life` ID and `staged`, start the service.
+On alpha.24, check for a `life` ID and `staged` after initialization. Start the service with these commands.
 
 ```sh
 docker compose up -d
@@ -94,3 +88,5 @@ docker compose exec -T aionema aionema health
 Use `docker compose stop` and `docker compose start` for everyday use. After changing connection settings in `.env`, run `docker compose up -d`. The `down -v` option removes project volumes. [Back up](/en/backup/) before changing versions.
 
 [Docker mounts](https://docs.docker.com/reference/compose-file/services/#volumes) · [Run a one-off command](https://docs.docker.com/reference/cli/docker/compose/run/)
+
+[Console sign-in](/en/chat/) · [Storage troubleshooting](/en/faq/data/)
