@@ -7,7 +7,7 @@ description: Sign in to the Web UI, verify your bot and version and find the mai
 
 Open the address printed at startup, usually [http://127.0.0.1:8787/](http://127.0.0.1:8787/). Paste the first token in **Administrator access token** and select **Sign in**. Keep the token like a password. Sessions last about 12 hours.
 
-The alpha.24 console shows the name you chose at initialization. On Beta RC, start with an empty folder to [create a bot](/en/config/bot/) or [import MaiBot records](/en/backup/maibot/). Check the name, ID and version in the sidebar, then open Chat.
+With an empty folder, the deployer can [create a bot](/en/config/bot/) or [import MaiBot records](/en/backup/maibot/). Check the name, ID and version in the sidebar.
 
 ## Sidebar navigation
 
@@ -17,8 +17,9 @@ The alpha.24 console shows the name you chose at initialization. On Beta RC, sta
 - [Learning and memory](/en/memory/) — Search history and inspect evidence.
 - [Plugins](/en/plugins/) — Check plugin access and status.
 - [Life archive](/en/backup/) — Export, restore or move the bot.
-- [Appearance and administrators](/en/webui/settings/) — Change language, appearance or administrator access.
+- [Logs](/en/webui/history/#export-logs) — Filter calls and download summaries.
+- [Appearance, prompts and access](/en/webui/settings/) — Change appearance, edit system prompts or manage sign-in.
 
 ## First sign-in check
 
-Send the two [test messages](/en/start/#local-chat-test). Verify them in the console before [assigning a model](/en/models/) and [connecting a platform](/en/platforms/). [Sign-in troubleshooting](/en/faq/setup/)
+Verify the ID after a restart. [Assign a model](/en/models/) and [test a reply](/en/start/#local-chat-test). [Sign-in troubleshooting](/en/faq/setup/)

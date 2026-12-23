@@ -1,6 +1,6 @@
 ---
 title: Model services JSON
-description: Review provider settings, model IDs and role assignments for each version.
+description: Configure providers, model IDs, the three chat roles and web search.
 sidebar:
   label: Model services
 ---
@@ -9,7 +9,7 @@ See [Model setup](/en/models/). Replace placeholders and versions using the [cur
 
 ## Providers, models and roles
 
-Follow [the console steps](/en/models/#beta-rc-providers-and-model-library). Save the connection and model first, then test and apply the assignment.
+Follow [the console steps](/en/models/#providers-and-model-library). Save the connection and model first, then apply the assignment.
 
 1. As the deployer, read `life`, `providers` and `models` from `GET /api/model-library`. Create a provider with `POST /api/model-library/provider`. Replace the label, URL and key privately on the host.
 
@@ -41,7 +41,7 @@ Follow [the console steps](/en/models/#beta-rc-providers-and-model-library). Sav
 }
 ```
 
-3. `GET /api/model-tasks/chat` returns `planner`, `replyer` and `profiles`. Take `planner.version` and the selected model’s `name` and `generation`. Testing through `POST /api/model-tasks/chat/probe` makes a model request.
+3. Read `GET /api/model-tasks/chat`. Use the current role’s `version`, `planner.version` as `planner_version`, the top-level `tuning_version` and the selected profile’s `name` and `generation`. Replace all example zeroes with current values. For a first assignment or direct switch, send this to `POST /api/model-tasks/chat/bind`.
 
 ```json
 {
@@ -49,51 +49,34 @@ Follow [the console steps](/en/models/#beta-rc-providers-and-model-library). Sav
   "role": "planner",
   "version": 0,
   "name": "<Your Model Label>",
-  "generation": "<Model Generation>"
+  "generation": "<Model Generation>",
+  "planner_version": 0,
+  "tuning_version": 0
 }
 ```
 
-4. Verify the returned model and sample. For an initial selection, submit the `role`, `version` and `probe_id` from that test to `POST /api/model-tasks/chat/bind`. Read back `planner.valid`. Use **Compare and switch** for an existing Planner.
+4. For a separate Replyer, use `role: "replyer"` and `replyer.version`. Keep the current Planner and tuning versions. To follow Planner again, send only `life`, `role: "replyer"`, its current `version` and `probe_id: null`. Read back `planner.valid` or `replyer.valid`.
+
+5. With Planner active, assign Learner directly using `role: "learner"` and `learner.version` with the current Planner and tuning versions. To return learning to Planner, send `life`, `role: "learner"`, its current `version` and `probe_id: null`. Check `learner.mode` and `learner.today` for the active mode and usage.
+
+An optional test sends `life`, `role`, `version`, `name` and `generation` to `POST /api/model-tasks/chat/probe`. This can cost money. Re-read state before applying. [Vision and embedding tasks](/en/json/parameters/) use a separate test result.
+
+## Web search
+
+As deployer, read `GET /api/model-tasks/search` for `life`, `version`, `binding` and today’s `used` count. To [assign search](/en/models/search/), send the following to `POST /api/model-tasks/search/bind`. Supply a key locally on first use or provider change. Omit `key` to keep it for the same provider.
 
 ```json
 {
   "life": "<Life ID>",
-  "role": "planner",
   "version": 0,
-  "probe_id": "<Successful Probe ID>"
-}
-```
-
-For a separate Replyer use `role` of `replyer` in both requests, `replyer.version` and that role’s own test result. To follow Planner again, send `role` of `replyer`, current `life` and `version`, and `probe_id: null` to the binding endpoint. First confirm which services may receive messages.
-
-## Service profiles and first assignment on alpha.24
-
-This single-form flow covers alpha.24. For Beta RC use the provider and model library steps above.
-
-**Add service → Save service** uses `POST /api/profiles`. Check existing labels in `profiles.items` from `GET /api/state` first.
-
-```json
-{
-  "name": "<Your Profile Name>",
-  "config": {
-    "provider": "openai_compatible",
-    "model": "<Your Model ID>",
-    "base_url": "<Your API Base URL>",
-    "max_output_tokens": 1024,
-    "timeout_seconds": 60
+  "binding": {
+    "provider": "tavily",
+    "max_rounds": 3,
+    "max_results": 3,
+    "daily_limit": 50
   },
-  "key": "<Your API Key>"
+  "key": "<Your Search API Key>"
 }
 ```
 
-`name` is a local label. `config.model` is the provider’s exact model ID. Choose `openai`, `openai_compatible`, `deepseek`, `qwen` or `gemini`. Compatible endpoints and Qwen require `base_url`. [Check your protocol](/en/models/). `key` goes alongside `config`. Use `null` only for a compatible service without authentication. The console rejects `api_key_env`. Saving under an existing name replaces that profile and key.
-
-**Use this service** calls `POST /api/profiles/active`. Get `binding.version` from `GET /api/rooms/<Room ID>/binding`. This first selection affects the entire bot. For an existing selection, [compare before switching](/en/models/).
-
-```json
-{
-  "room": "<Room ID>",
-  "name": "<Your Profile Name>",
-  "version": 0
-}
-```
+Use `tavily`, `keenable` or `deepseek`. The limits are searches per turn (1–5), results per search (1–5) and requests per UTC day (1–1000). To test, send current `life` and `version` to `POST /api/model-tasks/search/probe`. This uses one request. To clear the key, send those fields and `binding: null` to the binding endpoint.

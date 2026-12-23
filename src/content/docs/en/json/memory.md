@@ -9,7 +9,7 @@ See [Memory settings](/en/config/memory/). Replace placeholders and versions usi
 
 ## Learning settings
 
-Read `GET /api/learning-settings` and save with `POST /api/learning-settings`. Beta RC covers expressions (`expression`), slang (`jargon`), stickers (`sticker`), people (`person`) and memories (`memory`). `learn` controls automatic learning and `use` controls suggestions. This example turns off slang suggestions. Keep current values for every other field. Alpha.24 uses the first three pairs.
+Read `GET /api/learning-settings` and save with `POST /api/learning-settings`. The five categories are expressions (`expression`), slang (`jargon`), stickers (`sticker`), people (`person`) and memories (`memory`). `learn` controls automatic learning and `use` controls suggestions. This example turns off slang suggestions. Keep current values for every other field.
 
 ```json
 {
@@ -34,14 +34,32 @@ Read `GET /api/learning-settings` and save with `POST /api/learning-settings`. B
     "memory": {
       "learn": true,
       "use": true
+    },
+    "preferences": {
+      "history_limit": 12,
+      "learning_threshold": 1,
+      "half_life_days": 14,
+      "recall_limit": 4,
+      "cooldown_minutes": 10
+    },
+    "group_planning": {
+      "min_messages": 2,
+      "max_messages": 5,
+      "min_probability": 60,
+      "max_probability": 100,
+      "wait_ms": 800,
+      "recent_messages": 3,
+      "preview_chars": 384
     }
   }
 }
 ```
 
+Copy all of `settings` before editing. `preferences` controls recent context (0–128), independent sources for recall (1–5), half-life in days (1–3650), automatic recalls per turn (0–4) and cooldown in minutes (0–1440). `group_planning` sets [group defaults](/en/pacing/). Counts are messages, probabilities are percentages and `wait_ms` is in milliseconds. Use `preview_chars: 0` for full text. Preserve existing settings when changing just one switch.
+
 ## Long-term memory queries
 
-In Beta RC, [search the selected chat](/en/memory/#search-and-version-history) with `GET /api/rooms/<Room ID>/long-term`. Optional parameters include `q` for search text, `kind` for categories such as `timeline`, `social` or `disputed`, and `history=true` for older versions. Explore a record’s graph under `/graph` on that path. URL-encode text and IDs. Browsing and rebuilding the local index keep the query on this device.
+[Search the selected chat](/en/memory/#search-and-version-history) with `GET /api/rooms/<Room ID>/long-term`. Optional parameters include `q` for search text, `kind` for categories such as `timeline`, `social` or `disputed`, and `history=true` for older versions. Explore a record’s graph under `/graph` on that path. URL-encode text and IDs. Browsing and rebuilding the local index keep the query on this device.
 
 ## Text embeddings and historical indexing
 

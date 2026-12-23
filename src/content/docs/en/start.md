@@ -1,40 +1,33 @@
 ---
 title: Quick start
-description: Choose an installation method, test a local conversation and connect a model and platform.
+description: Install Beta RC.3, create your bot, assign a chat model and check a reply.
 ---
 
-Start with installation and sign-in. These two steps are enough to test local chat and memory without an API key. Add a model and messaging platform when you are ready.
+Choose permanent storage and a chat model. You can start Aionema and sign in before connecting a model. Ordinary replies require an active Planner.
 
 ## Installation methods
 
 [Windows](/en/deploy/windows/) · [macOS](/en/deploy/macos/) · [Linux](/en/deploy/linux/) · [Docker](/en/docker/) · [AI-assisted installation](/en/agent/)
 
-Choose a permanent data folder for a native installation or a bind mount or named volume for Docker. Store it separately from the program. For existing installations see [sign-in](/en/chat/) or [backup and recovery](/en/backup/).
+Pick one method for [Beta RC.3](https://github.com/Aionema/Aionema/releases/tag/v0.1.0-beta.rc.3). Already installed? Check [changes and upgrades](/en/about/releases/). Before using an assistant, read the [project policy](/en/about/contributing/). It prohibits using Anthropic products to obtain Aionema.
 
 ## Versions and naming
 
-The download instructions use the [alpha.24 package](https://github.com/Aionema/Aionema/releases/tag/v0.1.0-alpha.24). Use the installation page to generate `birth.json` with your bot and chat names before the first start.
-
-**Beta RC** means the local candidate `0.1.0-beta.0.rc.1`. If you have this build, [create a bot](/en/config/bot/) or [import from MaiBot](/en/backup/maibot/) at first sign-in. Give each version separate storage. Aster is the project mascot. Choose your own bot name and replace labels such as `<Your Bot Name>` including the brackets.
+1. Start the program, save the first administrator token and [sign in](/en/chat/) to the [local console](http://127.0.0.1:8787/).
+2. [Start fresh](/en/config/bot/) with a name you choose or [import from MaiBot](/en/backup/maibot/). Replace placeholders like `<Your Bot Name>` including the brackets. Aster is the project mascot.
+3. Note the name and ID in the sidebar. Restart with the same folder or mount. Verify the ID and chats. If prompted to set up again, [locate the original data](/en/faq/data/).
 
 ## Local chat test
 
-1. Start the program as shown in the installation guide. Copy the first administrator token from the terminal and sign in to the [local console](http://127.0.0.1:8787/).
-2. Check the bot’s name and select your local chat. For a reproducible test in local mode, send these two lines as separate messages. They teach the bot a phrase in Chinese and ask what it means.
-
-```text
-我们群里“追星”就是一起去山顶看星图
-追星是什么意思？
-```
-
-3. Look for `一起去山顶看星图` (going up the hill together to look at the star chart). Select **View reply sources** to find the original message.
-
-Stop the program and start the same version with the same folder. If the messages are still there, your storage works. If the chat looks empty, [check the folder and port](/en/faq/data/).
+1. [Add a provider and a model](/en/models/). Under Tasks, apply that model to Planner. Leave Replyer following Planner.
+2. Starting fresh creates a local group chat. For a direct test, choose **New chat → Console chat**. Enter `<Your Chat Name>`, keep the account `local` and select **Direct chat** and **Send & receive**. Click **Create chat**.
+3. In this chat, check **Process new messages** under Chat settings. Ask “What can I cook with tomatoes and eggs?” Your provider may receive the message and charge for the request.
+4. Open the [message trace](/en/webui/history/) to check the model and outcome. For missing replies, see [chat troubleshooting](/en/faq/chat/).
 
 ## Models and platforms
 
-Open [Models](/en/models/). On alpha.24, select **Use this service**. On Beta RC, test and apply the Planner under **Tasks**. Ask a new question in the console, then [connect QQ or Telegram](/en/platforms/). Start with one private chat. A group can generate billable model requests even when nobody mentions the bot.
+Once the local chat works, connect [QQ](/en/platforms/qq/) or [Telegram](/en/platforms/telegram/). Enable replies and learning for one test chat first. Deciding whether to speak in a group can cost money even when the bot stays silent.
 
 ## Common tasks
 
-[Model setup](/en/models/) · [QQ](/en/platforms/qq/) · [Telegram](/en/platforms/telegram/) · [Long-term memory](/en/memory/) · [Marketplace](/en/plugins/) · [FAQ](/en/faq/)
+[Group pacing](/en/pacing/) · [Web search](/en/models/search/) · [Long-term memory](/en/memory/) · [Plugins](/en/plugins/) · [FAQ](/en/faq/)

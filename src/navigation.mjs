@@ -7,7 +7,7 @@ export const sections = [
       'start', 'deploy', 'deploy/windows', 'deploy/macos', 'deploy/linux', 'docker', 'agent',
     ]),
     group('配置', 'Configuration', [
-      'config', 'config/bot', 'models', 'models/parameters', 'config/memory',
+      'config', 'config/bot', 'models', 'models/parameters', 'models/search', 'config/memory',
     ]),
     group('接入平台', 'Messaging platforms', [
       'platforms', 'platforms/qq', 'platforms/telegram',
@@ -22,7 +22,7 @@ export const sections = [
     ]),
   ]),
   group('配置参考', 'Reference', [
-    group('基础配置', 'Basics', ['json', 'json/bot']),
+    group('基础配置', 'Basics', ['json', 'json/bot', 'json/console']),
     group('模型与记忆', 'Models and memory', [
       'json/models', 'json/parameters', 'json/memory', 'json/visual',
     ]),
@@ -33,7 +33,7 @@ export const sections = [
     group('问题分类', 'Topics', ['faq', 'faq/setup', 'faq/chat', 'faq/models', 'faq/data']),
   ]),
   group('关于', 'About', [
-    group('项目', 'Project', ['about']),
+    group('项目', 'Project', ['about', 'about/releases', 'about/contributing']),
     group('许可与条款', 'License and terms', ['about/license', 'about/eula']),
   ]),
 ];

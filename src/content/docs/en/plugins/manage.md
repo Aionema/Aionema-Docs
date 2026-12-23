@@ -5,7 +5,7 @@ description: Review updates, roll back, retain or restore data, and diagnose fai
 
 ## Versions and retained data
 
-The review and data choices below apply to the **Beta RC**. In Starlight, your greeting is a **setting**. The counter in each chat is **plugin data**. They can change independently.
+In Starlight, your greeting is a **setting**. The counter in each chat is **plugin data**. They can change independently.
 
 | Goal | What to select | Result |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ To permanently delete a retained copy after uninstalling, select it under **Reta
 
 For a missing command, try `/<Plugin ID>:<Command> <Your Input>` to avoid name collisions. Check that the plugin is enabled, dependencies are ready and the chat allows replies. History and model permissions may expose additional content or incur charges.
 
-On the **Beta RC**, the deployer can check what happened to that command.
+The deployer can inspect a single command in the details view.
 
 1. Open **Plugins → Installed → View details → Health**. Check **Last live call** and **Last failure** against the time you sent the command. Test previews and management actions are recorded separately from live calls.
 2. Expand **Call and management history**, click **Refresh history** and choose **Failures only**. Up to 64 recent entries from the same source can include older versions. Check the version, time and failure reason. Model usage covers only generation requested directly by the plugin.

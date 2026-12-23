@@ -1,6 +1,6 @@
 ---
 title: 模型服务 JSON
-description: 按版本核对模型服务、供应商信息、试测与角色分配。
+description: 配置供应商、模型库、三项聊天分工和联网搜索。
 sidebar:
   label: 模型服务
 ---
@@ -9,7 +9,7 @@ sidebar:
 
 ## 供应商、模型库与分工
 
-对应[模型配置](/models/#beta-rc-供应商与模型库)。按顺序完成以下步骤。保存连接和配置后，还要试测并应用。
+对应[模型配置](/models/#供应商与模型库)。按顺序完成以下步骤。保存连接和配置后，还要应用到分工。
 
 1. 部署者从 `GET /api/model-library` 读取 `life`、`providers` 和 `models`。新增供应商用 `POST /api/model-library/provider`，将示例地址、配置名和密钥换成自己的。密钥只在本机填写。
 
@@ -41,7 +41,7 @@ sidebar:
 }
 ```
 
-3. `GET /api/model-tasks/chat` 返回 `planner`、`replyer` 和 `profiles`。从 `planner.version` 取版本，从所选模型取 `name` 和 `generation`。向 `POST /api/model-tasks/chat/probe` 提交试测，会产生一次模型请求。
+3. 读取 `GET /api/model-tasks/chat`。`version` 取目标角色的版本，`planner_version` 取 `planner.version`，`tuning_version` 取返回的同名字段。`name` 和 `generation` 来自选中的模型。示例中的 0 都要换成实际值。首次应用或直接切换时，向 `POST /api/model-tasks/chat/bind` 提交下列内容。
 
 ```json
 {
@@ -49,51 +49,34 @@ sidebar:
   "role": "planner",
   "version": 0,
   "name": "<Your Model Label>",
-  "generation": "<Model Generation>"
+  "generation": "<Model Generation>",
+  "planner_version": 0,
+  "tuning_version": 0
 }
 ```
 
-4. 先核对返回的模型和试测结果。第一次应用时将同次试测返回的 `role`、`version` 和 `probe_id` 发给 `POST /api/model-tasks/chat/bind`。重读后看 `planner.valid`。更换已有规划模型请使用「比较后切换」。
+4. 独立回复使用 `role: "replyer"` 和 `replyer.version`，保留当前的规划版本与参数版本。恢复跟随规划时，只提交 `life`、`role: "replyer"`、该角色的 `version` 和 `probe_id: null`。重新读取，核对 `planner.valid` 或 `replyer.valid`。
+
+5. Planner 生效后，独立学习整理可直接用 `role: "learner"`、`learner.version`、最新的规划和参数版本绑定。要交回 Planner，提交 `life`、`role: "learner"`、该角色的 `version` 和 `probe_id: null`。重读 `learner.mode` 和 `learner.today` 核对模式与用量。
+
+可选试测向 `POST /api/model-tasks/chat/probe` 提交 `life`、`role`、`version`、`name`、`generation`，可能产生费用。应用前重新读取当前状态。[图片理解与向量任务](/json/parameters/)单独使用试测结果。
+
+## 联网搜索
+
+部署者先读 `GET /api/model-tasks/search`，取 `life`、`version`、`binding` 和今日已用次数 `used`。按[联网搜索](/models/search/)选择服务后，向 `POST /api/model-tasks/search/bind` 提交以下内容。首次绑定或换服务商要在本机填写密钥，同一服务商省略 `key` 可沿用。
 
 ```json
 {
   "life": "<Life ID>",
-  "role": "planner",
   "version": 0,
-  "probe_id": "<Successful Probe ID>"
-}
-```
-
-独立回复将两次请求中的 `role` 改成 `replyer`，使用 `replyer.version` 和独立回复的试测结果。回到「跟随规划」时，向同一绑定接口提交 `role` 为 `replyer`、当前 `life`、`version` 和 `probe_id: null`。先确认用户希望哪些服务接收消息。
-
-## alpha.24 服务与首次绑定
-
-下方是 alpha.24 的单表单流程。Beta RC 使用上面的供应商和模型库步骤。
-
-「添加服务 → 保存服务」对应 `POST /api/profiles`。先在 `GET /api/state` 的 `profiles.items` 核对配置名。
-
-```json
-{
-  "name": "<Your Profile Name>",
-  "config": {
-    "provider": "openai_compatible",
-    "model": "<Your Model ID>",
-    "base_url": "<Your API Base URL>",
-    "max_output_tokens": 1024,
-    "timeout_seconds": 60
+  "binding": {
+    "provider": "tavily",
+    "max_rounds": 3,
+    "max_results": 3,
+    "daily_limit": 50
   },
-  "key": "<Your API Key>"
+  "key": "<Your Search API Key>"
 }
 ```
 
-`name` 是本机配置名。`config.model` 是服务商的模型 ID。`provider` 可填 `openai`、`openai_compatible`、`deepseek`、`qwen`、`gemini`。兼容接口和 Qwen 需要 `base_url`，按[协议表](/models/)填写。`key` 与 `config` 并列，仅免密兼容服务可用 `null`。管理台拒绝 `api_key_env`。用同名配置保存会替换原服务和密钥。
-
-「使用此服务」对应 `POST /api/profiles/active`。先读 `GET /api/rooms/<Room ID>/binding` 的 `binding.version`。下面是首次绑定，影响整个机器人。已有绑定请走[比较后切换](/models/)。
-
-```json
-{
-  "room": "<Room ID>",
-  "name": "<Your Profile Name>",
-  "version": 0
-}
-```
+供应商可填 `tavily`、`keenable`、`deepseek`。三项上限依次是每轮搜索次数（1–5）、每次结果数（1–5）和每日请求次数（1–1000，按 UTC 日期）。试测向 `POST /api/model-tasks/search/probe` 提交最新的 `life` 和 `version`，占一次额度。解绑时在这两项之外加 `binding: null`，提交到绑定接口，密钥随之清除。

@@ -9,7 +9,7 @@ See [Chat management](/en/webui/chats/). Replace placeholders and versions using
 
 ## Settings for one chat
 
-On Beta RC, `GET /api/rooms/<Room ID>/options` returns `version`, `source_version`, `options` and the effective values in `effective`. Copy the current options, change only authorized values and POST to the same path. This is a group example.
+`GET /api/rooms/<Room ID>/options` returns `version`, `source_version`, `options` and the effective values in `effective`. Copy the current options, change only authorized values and POST to the same path. This is a group example.
 
 ```json
 {
@@ -27,18 +27,31 @@ On Beta RC, `GET /api/rooms/<Room ID>/options` returns `version`, `source_versio
     "group_daily_limit": null,
     "quiet_mode": "inherit",
     "quiet": null,
-    "pause_learning": true
+    "pause_learning": true,
+    "group_planning": {
+      "min_messages": 2,
+      "max_messages": 5,
+      "min_probability": 60,
+      "max_probability": 100,
+      "wait_ms": 800,
+      "recent_messages": 3,
+      "preview_chars": 384
+    }
   }
 }
 ```
 
-Only groups accept `addressed` and a daily group limit. For a direct chat, choose `open`, `silent` or inheritance and use `null` for `group_daily_limit`. `alias` and `pinned` affect local display only. `prompt` is sent to the model. `history_limit` inherits with `null`, omits recent context with 0 and accepts up to 12 lines. `addressed` permits replies to mentions or quotes. `quiet_mode` accepts `inherit`, `off` or `custom`. `pause_learning` pauses new learning entries. Read back `effective` after saving. On `409`, refresh both versions.
+Only groups accept `addressed`, `required`, `required_only` and a daily group limit. For a direct chat, choose `open`, `silent` or inheritance and use `null` for `group_daily_limit`. `alias` and `pinned` affect local display only. `prompt` is sent to the model. `history_limit` inherits with `null`, omits recent context with 0 and accepts up to 128 lines. `addressed` lets Planner decide whether to reply when mentioned. `quiet_mode` accepts `inherit`, `off` or `custom`. `pause_learning` pauses new learning entries. Read back `effective` after saving. On `409`, refresh both versions.
 
 For **View steps**, URL-encode the original question’s full event ID and read `GET /api/rooms/<Room ID>/turn-trace?event=<Encoded Event ID>`. Inspect only authorized data. Leave unavailable provider explanations empty.
 
+For groups, `options.group_planning` overrides the [shared defaults](/en/json/memory/). Use `null` per field to inherit. Setting just the minimum or maximum fixes the value at that end of the range. `wait_ms` is the collection window. `burst_wait_ms` delays sending. Omit the group block in a direct chat.
+
+**Process new messages** uses the [source permission endpoint](/en/json/platforms/), independently of `options`. Read back the source version after changing it. The next save requires that fresh `source_version`.
+
 ## Pacing and proactive messages
 
-**Beta RC.** GET each resource before POSTing to the same path. On `/api/rooms/<Room ID>/participation`, `configure` changes pacing for every chat. Here the bot replies only when addressed, waits 1.5 seconds and keeps groups quiet from 22:00 to 08:00 at UTC+8.
+GET each resource before POSTing to the same path. On `/api/rooms/<Room ID>/participation`, `configure` changes pacing for every chat. Here the bot considers replies only when addressed, waits 1.5 seconds and keeps groups quiet from 22:00 to 08:00 at UTC+8.
 
 ```json
 {
@@ -62,7 +75,7 @@ For **View steps**, URL-encode the original question’s full event ID and read 
 }
 ```
 
-`group_mode` accepts `open`, `addressed` and `silent`. Intervals use seconds. `group_daily_limit` caps daily unprompted replies. `burst_wait_ms` uses milliseconds. In `quiet`, start and end count minutes since midnight, `offset_minutes` fixes the UTC offset, `groups_only` limits scope and `allow_mentions` permits exceptions. Set `quiet` to `null` to turn it off.
+`group_mode` accepts `open` (join at discretion), `addressed` (decide when mentioned), `required` (always reply to mentions, otherwise decide), `required_only` (always reply to mentions only) and `silent` (observe only). Intervals use seconds. `group_daily_limit` caps daily unprompted replies. `burst_wait_ms` uses milliseconds. In `quiet`, start and end count minutes since midnight, `offset_minutes` fixes the UTC offset, `groups_only` limits scope and `allow_mentions` permits exceptions. Set `quiet` to `null` to turn it off.
 
 For a temporary pause, send `action: "pause"`, `life`, `version` and `minutes` without `policy`. Use `status.pause_version` here. Choose 15, 60, 240 or 1440 minutes, or 0 to resume early.
 

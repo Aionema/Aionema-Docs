@@ -9,7 +9,7 @@ sidebar:
 
 ## 学习设置
 
-先读 `GET /api/learning-settings`，再用 `POST /api/learning-settings` 保存。Beta RC 有表达 `expression`、黑话 `jargon`、表情包 `sticker`、人物画像 `person` 和记忆 `memory` 五类。`learn` 控制自动学习，`use` 控制回复时推荐。下例只演示关闭黑话推荐，其他项请保留当前值。alpha.24 使用前三组。
+先读 `GET /api/learning-settings`，再用 `POST /api/learning-settings` 保存。可设置表达 `expression`、黑话 `jargon`、表情包 `sticker`、人物画像 `person` 和记忆 `memory` 五类。`learn` 控制自动学习，`use` 控制回复时推荐。下例只演示关闭黑话推荐，其他项请保留当前值。
 
 ```json
 {
@@ -34,14 +34,32 @@ sidebar:
     "memory": {
       "learn": true,
       "use": true
+    },
+    "preferences": {
+      "history_limit": 12,
+      "learning_threshold": 1,
+      "half_life_days": 14,
+      "recall_limit": 4,
+      "cooldown_minutes": 10
+    },
+    "group_planning": {
+      "min_messages": 2,
+      "max_messages": 5,
+      "min_probability": 60,
+      "max_probability": 100,
+      "wait_ms": 800,
+      "recent_messages": 3,
+      "preview_chars": 384
     }
   }
 }
 ```
 
+先复制完整的 `settings`。`preferences` 依次控制近期上下文（0–128 条）、自动联想的独立证据门槛（1–5 份）、半衰期（1–3650 天）、每轮自动联想（0–4 条）和重复联想间隔（0–1440 分钟）。`group_planning` 是[群聊默认值](/pacing/)，按消息条数、百分比和毫秒填写。`preview_chars: 0` 表示使用全文。只改某一个开关时，其他值沿用读取结果。
+
 ## 长期记忆查询
 
-在 Beta RC，按关键词[当前会话查询](/memory/#搜索与版本历史)使用 `GET /api/rooms/<Room ID>/long-term`。可选查询参数有 `q`（搜索文字）、`kind`（如 `timeline`、`social`、`disputed`）、`history=true`（含旧版）。按记录查图谱使用同一路径下的 `/graph`。查询文字和编号放进网址时要编码。查看记录和重建本地索引都不会向模型服务发送查询。
+按关键词[当前会话查询](/memory/#搜索与版本历史)使用 `GET /api/rooms/<Room ID>/long-term`。可选查询参数有 `q`（搜索文字）、`kind`（如 `timeline`、`social`、`disputed`）、`history=true`（含旧版）。按记录查图谱使用同一路径下的 `/graph`。查询文字和编号放进网址时要编码。查看记录和重建本地索引都不会向模型服务发送查询。
 
 ## 文字向量与历史补建
 

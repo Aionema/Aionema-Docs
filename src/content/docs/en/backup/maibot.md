@@ -1,27 +1,40 @@
 ---
 title: MaiBot imports
-description: Choose between first-run ZIP import and importing selected data into an existing bot.
+description: Preview a WebUI v1 ZIP, create a Life or map records to existing chats, then check original messages and attachments.
 ---
 
-Use the Beta RC setup screen for a full ZIP before creating a bot. For an existing bot, choose individual records in Learning. The size limits differ.
+Use the original **WebUI v1 ZIP** from MaiBot’s data manager. RC.3 reads the archive in stages for both new and existing bots. There is no fixed cap on total ZIP size, database size or message count. Allow space for temporary files, extracted media and the new database. For large uploads, check available memory and any proxy upload limit or timeout.
 
 ## Import during initial setup
 
-Use an empty data directory. Leave `AIONEMA_LIFE_NAME` unset and skip `init` so the first-run import choice stays available.
+1. Start with an empty data directory or Docker volume. Leave `AIONEMA_LIFE_NAME` unset and skip `init`. Sign in as the deployer and select **Import from MaiBot**.
+2. Select the ZIP. Keep the page open while the console uploads it, restores the database and checks messages and media. If it cannot estimate a total, it shows the current step.
+3. Review the persona, groups, direct chats, original media, archive-only entries, pending checks and skipped records. Accept or replace the suggested name with `<Your Bot Name>`. Confirm only after checking the preview. If the 15-minute review expires, select the file again.
+4. Choose **Import and create Life**. Wait for replay, writing and indexing to finish. Check the name, ID, separate local chats and media. The active persona becomes the starting profile. Other saved personas go to the studio.
 
-1. Sign in as the deployer, select **Import from MaiBot** and choose the unmodified **WebUI v1 ZIP** exported from MaiBot’s data manager.
-2. For large backups, allow 6 GiB of temporary space on the server. Limits are 4 GiB for the ZIP, 2 GiB for the database, and 8 GiB and 100,000 entries when expanded. Review the actual scan count. The importer prioritizes up to 10,000 recent messages.
-3. Review the persona, groups, direct chats, usable and archived records, pending checks, skipped entries and omitted media. Partial imports include only the listed messages and persona. Older messages and their derived records stay in the original backup.
-4. Choose `<Your Bot Name>`. Within 15 minutes select **Import and create Life** or **Create with partial import**. Select the file again if the preview expires. Creation happens only after confirmation.
-5. Groups and private chats stay separate as local conversations. Messages awaiting verification remain archived until an administrator confirms receipt. Set up accounts, keys, plugins and permissions separately, then [connect a platform](/en/platforms/#adapters-in-beta-rc).
+Old messages stay local and are never resent. Set up [models](/en/models/), [platform accounts](/en/platforms/), permissions and plugins separately. The import does not carry over credentials, model assignments or plugin programs.
 
 ## Import into an existing bot
 
-For an existing bot use **Learning → Import files**. The following limits apply to that screen. Supported formats include persona JSON v1, `bot_config.toml`, expression JSON v1, slang JSON v1/v2, `.amembundle` v1/v2 and WebUI backup ZIP v1. The browser accepts up to 2 MiB and 2,000 records at once.
+1. [Back up the current bot](/en/backup/). In **Learning → Import files**, select a ZIP or an individual export. Use a stable label such as `<Your Source Name>` for the source installation. Reuse it for future imports from that installation.
+2. Map groups and direct chats separately. Keep private records in their corresponding chats. Leave uncertain mappings blank. Review the selected items.
+3. Click **Preview import**. Check new entries, duplicates, conflicts, skipped records and any withdrawals that would remove dependent material. The preview runs in an isolated copy. Choose **Back to selection** to revise it, or **Import mapped items** to write to the current bot.
 
-1. Choose an authorized export. Give the source a stable label, `<Your Source Name>`, and reuse it for later imports from the same installation.
-2. Match each group and direct chat to its destination. Leave uncertain matches empty. Keep private records in their corresponding private chats.
-3. Expand the selection and preview the import. Check new, archive-only, duplicate and conflicting counts before confirming.
-4. Verify the sources under Learning. In **Verify imports**, records with uncertain receipt stay archived until you can establish they arrived. Verifying receipt leaves the accuracy of the statement open.
+Individual files include persona JSON v1, `bot_config.toml`, expression JSON v1, slang JSON v1/v2 and `.amembundle` v1/v2. The 2 MiB browser file limit applies to these individual files. Use the original ZIP for a full backup.
 
-[Bot settings](/en/config/bot/) · [Backup and recovery](/en/backup/)
+## Imported history and attachments
+
+Open the chat’s **More actions → Imported history**. Page through the original messages and download available attachments. The importer allows up to 32 MiB per media file. Some large images can only be downloaded. If an original is missing, a thumbnail, description or source record may still be available.
+
+Messages with uncertain receipt remain archived. Use **Learning → Verify imports** to confirm only messages the bot actually received. This confirms delivery, not the truth of a claim. [Import request fields](/en/json/bot/#import-a-maibot-backup)
+
+## Command line
+
+For a new installation, run the preview first in the extracted program folder. Review it before running the second command. Choose a fresh directory. On Windows, use `.\aionema-import.exe`.
+
+```sh
+./aionema-import maibot-preview "<Your Backup>.zip"
+./aionema-import maibot-create "<Your Backup>.zip" "<Your New Data Directory>" "<Your Bot Name>"
+```
+
+Point `AIONEMA_DATA` at the new folder before [starting Aionema](/en/deploy/). Keep the original ZIP until you have checked the new archive.

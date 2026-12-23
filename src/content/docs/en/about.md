@@ -35,4 +35,6 @@ The [End User License Agreement v1.0](/en/about/eula/), effective 16 December 20
 
 ## Project links
 
+[Beta RC changes and upgrades](/en/about/releases/) · [Collaboration policy and prohibition on Anthropic products](/en/about/contributing/)
+
 [Website](https://aionema.chat/en/) · [Source code](https://github.com/Aionema/Aionema) · [Releases](https://github.com/Aionema/Aionema/releases) · [Report an issue](https://github.com/Aionema/Aionema/issues) · [Handbook repository](https://github.com/Aionema/Aionema-Docs)

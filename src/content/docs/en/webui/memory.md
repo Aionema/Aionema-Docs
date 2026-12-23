@@ -5,10 +5,10 @@ description: Check sources, edit records or test in isolation, and manage sharin
 
 ## Live edits and isolated experiments
 
-**On Beta RC, Start research lets you edit real long-term memory directly.** Choose **Isolated experiment** to try an edit privately. Ordinary conversations continue during live maintenance.
+**Start research lets you edit real long-term memory directly.** Choose **Isolated experiment** to try an edit privately. Ordinary conversations continue during live maintenance.
 
 - **Correct a live record.** Select the chat, then **Learning → Start research** or **Edit memory** in the conversation. Review the source, version and scope. Edit the entry and give a reason. **Save to long-term memory** applies the change immediately. Verify the new version and **Edit history**, then exit.
-- **Test a change first.** Choose **Learning → Isolated experiment**, enter `<Your Experiment Name>` and save to the branch. Review a mainline change separately before applying anything to live memory. On alpha.24, **Start research** opens this branch workflow.
+- **Test a change first.** Choose **Learning → Isolated experiment**, enter `<Your Experiment Name>` and save to the branch. Review a mainline change separately before applying anything to live memory.
 
 Updates invalidate affected references, image indexes and pending replies that rely on the older record. If the version changed, read the original again before editing.
 

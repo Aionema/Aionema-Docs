@@ -1,92 +1,66 @@
 ---
 title: Docker 部署
-description: 用 Docker Compose 配置持久化存储，创建机器人并验证重启。
+description: 用官方镜像启动恒宇，确认 /data 挂载、管理员登录和 RC.2 升级方法。
 ---
 
-要换电脑或把聊天记录放到另一块盘，选**指定文件夹**。希望 Docker 替你管存储，选**命名卷**。两种方式在容器里都写到 `/data`。
+已有 RC.2 实例请直接看[升级步骤](#从-rc2-升级)。新安装需要 Docker 和 Compose，运行 `docker compose version` 确认可用。
 
 ## 环境与项目目录
 
-安装 Git 和带 Compose 的 Docker，启动 Docker。在终端依次运行。前两行应能看到服务端和 Compose 的版本。这里固定使用和[电脑安装](/deploy/)相同的 alpha.24。
-
-```sh
-docker version
-docker compose version
-git clone --branch v0.1.0-alpha.24 --depth 1 https://github.com/Aionema/Aionema.git "<Your Program Directory>"
-cd "<Your Program Directory>"
-```
-
-在 `compose.yaml` 旁新建名为 `.env` 的纯文本文件。项目名用小写英文字母开头，后面可用数字和短横线。用 `docker compose ls -a` 确认与其他项目不同。`8787` 被占用就换个空闲端口。
-
-```dotenv
-COMPOSE_PROJECT_NAME=<your-project-name>
-AIONEMA_PORT=8787
-```
-
-下面都在这个目录运行。请保留 `.env`。改项目名会影响 Docker 寻找原来的卷。
+1. 在 [RC.3 下载页](https://github.com/Aionema/Aionema/releases/tag/v0.1.0-beta.rc.3) 的 **Assets** 下载 `compose.release.yaml` 和 `SHA256SUMS`，核对同名文件的 SHA-256。将配置单独放入新目录，**改名为 `compose.yaml`**。以下新装命令都在这个目录运行。若保留原名，命令中的 `docker compose` 要写成 `docker compose -f compose.release.yaml`。
+2. 配置默认使用 `ghcr.io/aionema/aionema:v0.1.0-beta.rc.3`。无法直接拉取时，按 Docker 主机架构下载同版 `docker-linux-amd64.tar.gz` 或 `docker-linux-arm64.tar.gz` 结尾的镜像包，校验后运行 `docker load -i "<Your Image Archive>"`。确认输出标签与配置一致。
+3. 管理台默认只在本机 `127.0.0.1:8787` 开放。要换端口，在同目录的 `.env` 写 `AIONEMA_PORT=<Your Port>`。保留首次登录命名或导入的选择时，检查 `.env` 和当前终端都未设置 `AIONEMA_LIFE_NAME`。
 
 ## 数据目录与命名卷
 
-**指定文件夹**。在电脑上建一个独立的空文件夹。在 `compose.yaml` 旁新建 `compose.override.yaml`，把 `source` 换成实际的绝对路径。Windows 路径可以用正斜杠。保留 `target: /data`。
+- **命名卷**。保留 `life-data:/data`，记下项目名 `aionema-beta-rc3` 和实际卷名。如果同名项目已存在，先检查原实例。独立部署请在 `.env` 中单独指定 `COMPOSE_PROJECT_NAME=<Your Project Name>`。
+- **自选目录**。先在 Docker 所在机器创建专用空目录。将 `services → aionema` 下的 `volumes` 段替换成下面内容，填绝对路径。容器用户 `10001:10001` 需要读写权限，Docker Desktop 还需要允许访问这块盘。
 
 ```yaml
-services:
-  aionema:
     volumes:
       - type: bind
-        source: "<Your Absolute Data Directory>"
+        source: "<Your Absolute Host Directory>"
         target: /data
         bind:
           create_host_path: false
 ```
 
-容器以用户和组 `10001:10001` 运行。Linux 上要授予它在这个专用目录中创建和修改文件的权限。Docker Desktop 需要允许访问这块盘。找不到目录时，上面的配置会停止启动，便于你检查拼写。
-
-**命名卷**。保留仓库自带的 `life-data:/data`，跳过上面的覆盖文件。记录项目名和实际卷名，备份时要用。
-
 ## 挂载检查与初始化
 
-首次安装时，在没有填任何密钥的情况下运行 `docker compose config`，检查 `aionema` 下只有一条以 `/data` 为目标的挂载，来源正是你选的目录或卷，发布端口绑定 `127.0.0.1`。随后执行下面三行。
+仅新装时执行。看见 `READY` 表示目录可写且未发现两个数据库文件。若检查失败，先查权限和[原有数据](/faq/data/)。
 
 ```sh
 docker compose config --quiet
-docker compose build aionema
 docker compose run --rm --no-deps --entrypoint sh aionema -c 'test -w /data && test ! -e /data/life.db && test ! -e /data/console.db && echo READY'
 ```
 
-看到 `READY` 再继续。没看到时先确认挂载和写权限。如果已有 `life.db` 或 `console.db`，先[恢复原实例](/faq/data/)，不要覆盖。
-
-使用**本地 Beta RC 及其配套 Compose 文件**时，在本机的候选版目录执行上面的存储检查，确认是空目录后可以直接按[启动与持久化验证](#启动与持久化验证)操作，再[登录管理台](/chat/#管理员登录)。下方预先写入名字的方法适用于本页下载的 alpha.24。
-
-用[名称设置表单](/deploy/#机器人名称与数据目录)生成 `birth.json`，放在自己电脑上能找到的位置。下面的变量要换成**包括文件名的完整路径**。命令让容器只读打开这个文件，把名字写进持久目录。只执行一次。
-
-```sh
-docker compose run --rm --no-deps -v "<Your Absolute Path to birth.json>:/tmp/birth.json:ro" --entrypoint aionema-import aionema init /data/life.db /tmp/birth.json
-```
-
 ## 启动与持久化验证
-
-alpha.24 初始化成功时会返回 `life` 编号与 `staged`。确认后启动服务。
 
 ```sh
 docker compose up -d
 docker compose ps
 docker compose exec -T aionema aionema health
-docker compose logs aionema
+docker inspect --format '{{range .Mounts}}{{println .Type .Name .Source .Destination .RW}}{{end}}' "$(docker compose ps -q aionema)"
 ```
 
-看到 `Aionema is ready` 后，复制日志中的首次管理员令牌，打开 [本机管理台](http://127.0.0.1:8787/) 登录。如果换了端口，网址也要改。日志含令牌，只在自己的终端查看。
+核对输出中挂载的来源、`/data` 和 `true`。在自己的终端执行 `docker compose logs aionema` 获取首次管理员令牌，日志请勿转发。[登录管理台](/chat/)完成命名或导入。执行 `docker compose restart aionema` 后核对名称、编号和原会话，再[配置模型](/models/)。
 
-[本机试聊](/start/)，然后执行下列命令。第一行输出应有选定的来源、`/data` 和 `true`。重启后确认侧栏里的名字、编号以及刚才的消息都还在。
+平时用 `docker compose stop` 停止、`docker compose start` 继续。修改环境配置后用 `docker compose up -d`。`down -v` 会删除项目的命名卷。
+
+## 从 RC.2 升级
+
+RC.2 如果使用原版 `compose.release.yaml`，先在原目录运行下面的停止命令，**停妥后再替换文件**。若当时修改过项目名、配置文件名或使用了额外配置，请沿用原启动参数。
 
 ```sh
-docker inspect --format '{{range .Mounts}}{{println .Type .Source .Destination .RW}}{{end}}' "$(docker compose ps -q aionema)"
-docker compose restart aionema
-docker compose exec -T aionema aionema health
+docker compose -p aionema-beta-rc2 -f compose.release.yaml stop
 ```
 
-平时用 `docker compose stop` 停止、`docker compose start` 继续。修改 `.env` 中的接入设置后用 `docker compose up -d` 让新值生效。`down -v` 会删除项目的命名卷。换版本前先[备份](/backup/)。
+[备份完整数据卷和旧配置](/backup/#完整备份)。新版默认项目名变了。以前使用 RC.2 默认卷时，在原项目目录放入新版 `compose.release.yaml`，保留原 `.env` 和项目名，按下方启动。自定义项目请替换 `-p` 后的名字，恢复原挂载、端口和所有额外的 `-f` 文件，再执行命令。
 
-[Docker 挂载说明](https://docs.docker.com/reference/compose-file/services/#volumes) · [单次运行命令](https://docs.docker.com/reference/cli/docker/compose/run/)
+```sh
+docker compose -p aionema-beta-rc2 -f compose.release.yaml config --quiet
+docker compose -p aionema-beta-rc2 -f compose.release.yaml up -d
+docker compose -p aionema-beta-rc2 -f compose.release.yaml exec -T aionema aionema health
+```
 
-[登录与首页](/chat/) · [存储与备份排错](/faq/data/)
+后续管理沿用相同参数。若出现首次命名页，先停止并核对卷名与挂载，保留原数据。

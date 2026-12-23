@@ -11,7 +11,7 @@ import BirthFile from '../../components/BirthFile.astro';
 
 ## 安装包选择
 
-打开 [alpha.24 下载页](https://github.com/Aionema/Aionema/releases/tag/v0.1.0-alpha.24)，展开 **Assets**。文件名以 `aionema-0.1.0-alpha.24-` 开头。下载与你的电脑对应的文件和 `SHA256SUMS`。
+打开 [Beta RC.3 下载页](https://github.com/Aionema/Aionema/releases/tag/v0.1.0-beta.rc.3)，展开 **Assets**。文件名以 `aionema-0.1.0-beta.rc.3-` 开头。下载与你的电脑对应的文件和 `SHA256SUMS`。
 
 | 电脑 | 检查位置 | 文件名结尾 |
 | --- | --- | --- |
@@ -22,20 +22,20 @@ import BirthFile from '../../components/BirthFile.astro';
 
 ## 机器人名称与数据目录
 
-如果你使用**本地 Beta RC**，在启动前选好空数据目录，设置 `AIONEMA_DATA` 和 `AIONEMA_LISTEN`，在程序目录运行 `./aionema serve`（Windows 用 `.\aionema.exe serve`）。登录后选择[空白创建](/config/bot/)或[预览旧备份](/backup/maibot/#首次创建时导入备份)，跳过下面的文件创建步骤。
-
-**首次使用 alpha.24 时，在打开启动器之前做这一步。** 先选一个你有权写入、以后会一直保留的空文件夹。程序和数据分开放。把下方生成的 `birth.json` 移到这个文件夹。检查文件名，尤其是浏览器给重名文件加的数字和 `.txt` 后缀。
-
-<BirthFile />
-
-也可以[下载空白模板](/birth.json)，在文本编辑器里填好两个名字，按 UTF-8 保存。[字段说明](/json/bot/)。
+准备一个长期保留、可写的文件夹，与程序目录分开。使用 Docker 时，选择挂到 `/data` 的宿主机目录或命名卷。已有机器人先看[版本升级](/about/releases/)，找到原来的数据。
 
 ## 首次启动
 
-把生成的文件放入空数据目录，打开本系统的部署页，按「首次启动」运行一次初始化命令。
+按对应系统的步骤启动后，[登录管理台](/chat/)。可以自己取名、填写初始设定，也可以[从 MaiBot 导入](/backup/maibot/)。让 `AIONEMA_LIFE_NAME` 保持未设置，跳过文件初始化，首次登录就能看到这两种选择。
 
-[Windows 部署](/deploy/windows/) · [macOS 部署](/deploy/macos/) · [Linux 部署](/deploy/linux/) · [Docker 部署](/docker/) · [AI 辅助部署](/agent/)
+## 可选的初始化文件
+
+用脚本部署并指定初始会话名称时，可填写下面两项保存文件。也可以[下载空白模板](/birth.json)，按[初始化 JSON 说明](/json/bot/)填写。
+
+<BirthFile />
+
+在首次启动前，从解压后的程序目录运行 `./aionema-import init "<New Data Directory>/life.db" "<Path to birth.json>"`。Windows PowerShell 使用 `.\aionema-import.exe`。此命令只用于新建数据库。之后启动时指定同一数据目录。
 
 ## 停止与重启
 
-原生程序用 **Ctrl+C** 停止。Docker 使用 `docker compose stop`。同版本重启时请使用原数据目录或挂载，跳过初始化。原来的会话和编号仍在，说明使用了正确的数据。
+前台运行时按 **Ctrl+C** 停止。Docker 使用 `docker compose stop`。用原目录或挂载重启，确认编号和会话都在后再连接平台。

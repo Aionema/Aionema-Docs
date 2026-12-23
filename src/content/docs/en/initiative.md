@@ -3,7 +3,7 @@ title: Proactive messages
 description: Set up reminders, follow-ups, conversation openings and chat permissions.
 ---
 
-Beta RC can decide whether to speak at an agreed time without waiting for another incoming message. [Assign a Planner](/en/models/) first.
+The bot can decide whether to speak at an agreed time without waiting for another incoming message. [Assign a Planner](/en/models/) first.
 
 ## Follow-ups and openings
 

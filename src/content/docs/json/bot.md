@@ -9,7 +9,9 @@ sidebar:
 
 ## 新建机器人
 
-[下载 birth.json 模板](/birth.json) 或[名称设置](/deploy/#机器人名称与数据目录)。用 UTF-8 无 BOM 保存，在新数据目录中执行一次 `aionema-import init "<New Ledger Path>" "<Your Birth File>"`，详见[分系统命令](/deploy/)。
+日常部署直接[登录取名](/config/bot/)或从备份导入。只有用脚本预设初始会话时才需要下面的文件。不同创建方式选一种即可。
+
+[下载 birth.json 模板](/birth.json) 或[名称设置](/deploy/#可选的初始化文件)。用 UTF-8 无 BOM 保存，在新数据目录中执行一次 `aionema-import init "<New Ledger Path>" "<Your Birth File>"`，详见[可选的初始化文件](/deploy/)。
 
 ```json
 {
@@ -34,10 +36,37 @@ sidebar:
 - `grants` 列出初始会话。这里仅有管理台会话，`platform` 保留 `console`、`account` 保留 `local`。
 - `conversation` 是会话名，`audience` 选 `group` 或 `direct`。没有话题时 `topic` 用 `null`。这里的 `can_send: true` 允许在这间本地会话里回复。
 
-**本地 Beta RC** 另有简便方式。启动前指定 `AIONEMA_LIFE_NAME`，或在 `GET /api/state` 显示 `setup_required: true` 时由部署者向 `POST /api/setup/life` 提交 `{"name":"<Your Bot Name>"}`。成功后重读状态。已有数据库忽略启动名字，重复创建返回 `409`。不要同时走两条创建路径。
+## 首次登录与人物设定
+
+当 `GET /api/state` 返回 `setup_required: true` 时，部署者可以向 `POST /api/setup/life` 只提交 `{"name":"<Your Bot Name>"}`，也可以加上如下初始设定。返回 `204` 后重新读取状态。重复创建会返回 `409`。只需自动取名时，也可以在首次启动前设置 `AIONEMA_LIFE_NAME`。已有数据库保留原名。
+
+```json
+{
+  "name": "<Your Bot Name>",
+  "persona": {
+    "description": "<Your Persona>",
+    "aliases": [
+      "<Your Alias>"
+    ],
+    "behavior": "",
+    "style": "<Your Speaking Style>",
+    "group_guidance": "",
+    "direct_guidance": "",
+    "likes": [],
+    "dislikes": [],
+    "evolve_preferences": true
+  }
+}
+```
+
+`group_guidance` 和 `direct_guidance` 分别写群聊和私聊中的相处方式。`aliases`、`likes`、`dislikes` 分别是别名、喜好和厌恶的字符串数组。不填的列表用空数组。`evolve_preferences` 控制偏好是否随经历变化。
+
+已有机器人修改人设时，先读 `GET /api/persona` 并核对 `can_change`。向同一路径 POST，提交 `life`、`version` 和编辑后的完整 `profile`。首次创建时名为 `persona` 的对象在这里叫 `profile`。修改偏好列表会让相应主题从新的初始值重新开始。
 
 ## 导入 MaiBot 备份
 
-Beta RC 首次登录显示 `setup_required: true` 时，想[从备份开始](/backup/maibot/#首次创建时导入备份)，先由部署者选择 ZIP。`POST /api/setup/maibot/inspect` 的请求体是原始 ZIP 字节，使用 `Content-Type: application/octet-stream`。核对返回的范围、待核实和跳过数量。部分导入必须先让用户确认实际覆盖范围。
+[首次从 ZIP 导入](/backup/maibot/#首次创建时导入备份)时保留空库。把 ZIP 原始字节以 `application/octet-stream` 发送到 `POST /api/setup/maibot/inspect`。核对数量、跳过项和 `expires_at`。在同一登录的 15 分钟有效期内，用户确认名称和范围后，向 `POST /api/setup/maibot/create` 提交 `{"ticket":"<Inspection Ticket>","name":"<Your Bot Name>","confirm":true}`。放弃时向 `POST /api/setup/maibot/cancel` 只提交 `ticket`。
 
-在同一登录的 15 分钟有效期内，用户确认后，向 `POST /api/setup/maibot/create` 提交 `{"ticket":"<Inspection Ticket>","name":"<Your Bot Name>","confirm":true}`。放弃时向 `POST /api/setup/maibot/cancel` 提交 `{"ticket":"<Inspection Ticket>"}`。先核对状态再决定是否重试，避免用空白创建抢先占用目录。
+已有机器人向 `POST /api/intake/backup` 上传 ZIP 原始字节。把返回的 `upload` 作为 `file.upload`，与 `mapping` 一起提交到 `POST /api/intake/preview`。`mapping` 来自选定的来源名（`namespace`）、当前 `life`、已确认的会话映射和条目选择。用户核对后，向 `POST /api/intake/apply` 提交相同的 `file`、`mapping`，加上预览返回的 `ticket` 与 `review.impact.receipt`（填到 `receipt`）。范围变动后重新预览。
+
+查看进度时，每次操作随机生成 32 位十六进制的 `X-Aionema-Progress` 请求头。操作进行期间，用同一登录和同一请求头查询 `GET /api/intake/progress`。是否完成以原请求结果为准。

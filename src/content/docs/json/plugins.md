@@ -28,7 +28,7 @@ sidebar:
 
 ## 版本与数据保留
 
-**Beta RC**。先读 `GET /api/plugins?view=installed`，从目标条目取 `key` 和 `version_token`。从[插件详情](/plugins/manage/#更新与回退)点「查看更新」时，`POST /api/plugins/review` 可以这样写。
+先读 `GET /api/plugins?view=installed`，从目标条目取 `key` 和 `version_token`。从[插件详情](/plugins/manage/#更新与回退)点「查看更新」时，`POST /api/plugins/review` 可以这样写。
 
 ```json
 {
@@ -70,7 +70,7 @@ sidebar:
 
 ## 运行状态
 
-**Beta RC**。部署者在 `GET /api/plugins` 的目标条目里查看 `health` 和 `has_history`。展开[调用与管理记录](/plugins/manage/#调用记录与故障排查)时，向 `POST /api/plugins/history` 提交当前条目的两个字段。
+部署者在 `GET /api/plugins` 的目标条目里查看 `health` 和 `has_history`。展开[调用与管理记录](/plugins/manage/#调用记录与故障排查)时，向 `POST /api/plugins/history` 提交当前条目的两个字段。
 
 ```json
 {

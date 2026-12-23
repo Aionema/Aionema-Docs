@@ -1,15 +1,11 @@
 ---
 title: macOS 部署
-description: 在 macOS 上校验安装包、初始化数据并启动恒宇。
+description: 在 macOS 上校验安装包、选择数据目录并启动恒宇。
 ---
-
-import BirthFile from '../../../components/BirthFile.astro';
-
-本页使用 alpha.24 原生安装包。已有 Beta RC 的用户请按[候选版首次设置](/config/bot/)操作。
 
 ## 下载与校验
 
-点苹果菜单 → 关于本机。Apple 芯片选 `macos-arm64.zip`，Intel 处理器选 `macos-x86_64.zip`。打开 [alpha.24 下载页](https://github.com/Aionema/Aionema/releases/tag/v0.1.0-alpha.24)，展开 **Assets**。文件名以 `aionema-0.1.0-alpha.24-` 开头。下载与你的电脑对应的文件和 `SHA256SUMS`。
+点苹果菜单 → 关于本机。Apple 芯片选 `macos-arm64.zip`，Intel 处理器选 `macos-x86_64.zip`。打开 [Beta RC.3 下载页](https://github.com/Aionema/Aionema/releases/tag/v0.1.0-beta.rc.3)，展开 **Assets**。文件名以 `aionema-0.1.0-beta.rc.3-` 开头。下载与你的电脑对应的文件和 `SHA256SUMS`。
 
 在下载目录打开终端。把下方的占位符换成刚下载的完整文件名。对比输出与 `SHA256SUMS` 同名行的 64 位校验值，相同再完整解压。下载页里的 Source code 是源码。
 
@@ -19,41 +15,27 @@ shasum -a 256 "<Your Archive>"
 
 ## 数据目录和机器人名称
 
-**首次使用 alpha.24 时，在打开启动器之前做这一步。** 先选一个可写且长期保留的空文件夹。程序和数据分开放。把下方生成的 `birth.json` 移到这个文件夹。检查文件名，尤其是浏览器给重名文件加的数字和 `.txt` 后缀。
+从下面两种方式选一种。升级前请[备份并找到原数据目录](/about/releases/)。
 
-<BirthFile />
-
-也可以[下载空白模板](/birth.json)，在文本编辑器里填好两个名字，按 UTF-8 保存。[字段说明](/json/bot/)。
+- **启动器**。在解压目录运行 `Start Aionema.command`，程序会打开浏览器。未设置 `AIONEMA_DATA` 时，数据保存在 `~/Library/Application Support/Aionema/0.1.0-beta.rc.3`。
+- **自选目录**。选一个能长期保留、可写的文件夹，与程序分开。新建机器人用空文件夹。按下方命令启动。
 
 ## 首次启动
 
-在解压后的程序目录中打开终端。把 `<Your Data Directory>` 换成数据目录的绝对路径，保留引号。先确认里面只有填好的 `birth.json`。如已存在 `life.db`，请直接按下方重启步骤操作。
+已用启动器打开管理台时，跳过下方命令。自选目录时，在解压后的程序目录打开终端。把路径占位符连尖括号一起换成绝对路径，保留引号。8787 被占用时换成空闲端口。
 
 ```sh
 export AIONEMA_DATA="<Your Data Directory>"
 export AIONEMA_LISTEN="127.0.0.1:8787"
-./aionema-import init "$AIONEMA_DATA/life.db" "$AIONEMA_DATA/birth.json" &&
-  ./aionema serve
+./aionema serve
 ```
 
-看到 `life` 编号和 `staged` 就说明名字已经写好。随后启动窗口会显示 `First administrator token` 和管理台地址。把令牌存到密码管理器，保留终端窗口，打开 [http://127.0.0.1:8787/](http://127.0.0.1:8787/) 继续[登录和试聊](/chat/)。如果端口被占用，把 `8787` 换成空闲端口，浏览器也用新地址。
-
-已经有 `life.db` 时，请直接按下面的方法重启。改 `birth.json` 不会重命名已有机器人。旧版个别提示使用固定称呼，以侧栏显示的名字和编号为准。
+保留启动窗口。把首次显示的 `First administrator token` 存入密码管理器，打开窗口显示的地址（通常为 [http://127.0.0.1:8787/](http://127.0.0.1:8787/)）[登录管理台](/chat/)。选择取名或导入备份。测试回复前先[配置 Planner](/models/)。
 
 ## 停止与重启
 
-在运行服务的窗口按 **Ctrl+C** 停止。重新打开终端时要再次指定**原路径**。可以把下面的启动命令保存在本机，不含令牌。
-
-```sh
-export AIONEMA_DATA="<Your Data Directory>"
-export AIONEMA_LISTEN="127.0.0.1:8787"
-test -f "$AIONEMA_DATA/life.db" && ./aionema serve
-```
-
-没有输出时先核对路径。想自动打开浏览器，可在**设置过同一目录的终端**把 `serve` 换成 `launch`。双击启动器会使用它收到的环境变量，找不到 `AIONEMA_DATA` 时使用系统的版本目录。[找回原目录](/faq/data/)
+按 **Ctrl+C** 停止。下次使用同一个启动器，或用相同的路径和端口重新执行上面的命令。如果又出现首次创建页，请先停止并[检查数据目录](/faq/data/)。
 
 ## 验证与排错
 
-在同一端口设置下运行 `./aionema health`，返回 `Aionema is ready` 表示服务已启动。登录后检查机器人名字和会话。
-
-[管理员登录](/chat/) · [启动与登录排错](/faq/setup/) · [数据目录排查](/faq/data/)
+在另一个终端设置相同的环境变量，运行 `./aionema health`。看到 `Aionema is ready` 后，登录核对原来的编号。[启动与登录排错](/faq/setup/)

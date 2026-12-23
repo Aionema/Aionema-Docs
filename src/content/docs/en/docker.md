@@ -1,92 +1,66 @@
 ---
 title: Docker installation
-description: Configure persistent storage, create the bot and verify a Docker Compose restart.
+description: Start the official image, verify the /data mount, sign in and upgrade from RC.2.
 ---
 
-Use a **host folder** to put your data on a particular disk. Use a **named volume** to let Docker manage the storage. In either case the container writes to `/data`.
+For an existing RC.2 instance, go to [the upgrade instructions](#upgrade-from-rc2). For a new installation, check Docker and run `docker compose version`.
 
 ## Environment and project directory
 
-Start Docker with Compose and install Git. The first two commands should show the server and Compose versions. This guide pins the same alpha.24 version as the [desktop guide](/en/deploy/).
-
-```sh
-docker version
-docker compose version
-git clone --branch v0.1.0-alpha.24 --depth 1 https://github.com/Aionema/Aionema.git "<Your Program Directory>"
-cd "<Your Program Directory>"
-```
-
-Create a plain text file called `.env` next to `compose.yaml`. Start the project name with a lowercase letter and use lowercase letters, digits and hyphens. Check `docker compose ls -a` for conflicts. Replace 8787 if the port is taken.
-
-```dotenv
-COMPOSE_PROJECT_NAME=<your-project-name>
-AIONEMA_PORT=8787
-```
-
-Keep this file and run the remaining commands in this directory. Changing the project name can select a different volume.
+1. Download `compose.release.yaml` and `SHA256SUMS` from **Assets** on the [RC.3 release](https://github.com/Aionema/Aionema/releases/tag/v0.1.0-beta.rc.3). Verify the file's SHA-256 against its entry. Save it in its own new folder and **rename it to `compose.yaml`**. Run the new installation commands there. If keeping the original name, replace `docker compose` with `docker compose -f compose.release.yaml`.
+2. Compose uses `ghcr.io/aionema/aionema:v0.1.0-beta.rc.3`. For offline loading, download the matching image archive ending in `docker-linux-amd64.tar.gz` or `docker-linux-arm64.tar.gz` for your Docker host. Verify its checksum, run `docker load -i "<Your Image Archive>"` and check the loaded tag.
+3. The console listens on `127.0.0.1:8787` on the host. To choose another port, set `AIONEMA_PORT=<Your Port>` in a local `.env`. Leave `AIONEMA_LIFE_NAME` unset in both the shell and file to choose a name or import at first sign-in.
 
 ## Bind mounts and named volumes
 
-**Host folder.** Create an empty, dedicated folder. Save this as `compose.override.yaml` next to `compose.yaml`. Replace `source` with the absolute path. Windows paths can use forward slashes. Keep `target: /data`.
+- **Named volume.** Keep `life-data:/data` and record the project name `aionema-beta-rc3` and actual volume name. If that project exists, locate the old instance first. For a separate instance, set `COMPOSE_PROJECT_NAME=<Your Project Name>` in `.env`.
+- **Host folder.** Create an empty, persistent directory on the Docker host. Replace the `volumes` block under `services → aionema` with the following, using an absolute path. Container user `10001:10001` needs read and write access. In Docker Desktop, allow access to the drive.
 
 ```yaml
-services:
-  aionema:
     volumes:
       - type: bind
-        source: "<Your Absolute Data Directory>"
+        source: "<Your Absolute Host Directory>"
         target: /data
         bind:
           create_host_path: false
 ```
 
-The container runs as user and group `10001:10001`. On Linux, grant this user write access to that specific directory. In Docker Desktop, allow access to the drive. A missing folder will stop startup so you can check the spelling.
-
-**Named volume.** Keep the supplied `life-data:/data` and skip the override file. Record your project and volume names for backups.
-
 ## Storage checks and initialization
 
-Before adding credentials, run `docker compose config`. Check that the only mount targeting `/data` has the source you selected and the host port binds to `127.0.0.1`. Then run the following.
+For new installations only, look for `READY`. This checks write access and the absence of both databases. If it fails, check permissions and [existing data](/en/faq/data/).
 
 ```sh
 docker compose config --quiet
-docker compose build aionema
 docker compose run --rm --no-deps --entrypoint sh aionema -c 'test -w /data && test ! -e /data/life.db && test ! -e /data/console.db && echo READY'
 ```
 
-Continue when you see `READY`. Otherwise check the mount and permissions. If `life.db` or `console.db` exists, [locate the original installation](/en/faq/data/) first.
-
-On the **local Beta RC with its matching Compose file**, you can proceed to [startup and persistence checks](#startup-and-persistence-checks) and [name your bot at sign-in](/en/chat/#administrator-sign-in). The file method below works with the alpha.24 release in this guide.
-
-Use the [name form](/en/deploy/#bot-name-and-data-directory) to save `birth.json` on your computer. Replace the placeholder below with the **full path including the filename**. This one-time command reads your file and writes the name to persistent storage.
-
-```sh
-docker compose run --rm --no-deps -v "<Your Absolute Path to birth.json>:/tmp/birth.json:ro" --entrypoint aionema-import aionema init /data/life.db /tmp/birth.json
-```
-
 ## Startup and persistence checks
-
-On alpha.24, check for a `life` ID and `staged` after initialization. Start the service with these commands.
 
 ```sh
 docker compose up -d
 docker compose ps
 docker compose exec -T aionema aionema health
-docker compose logs aionema
+docker inspect --format '{{range .Mounts}}{{println .Type .Name .Source .Destination .RW}}{{end}}' "$(docker compose ps -q aionema)"
 ```
 
-Wait for `Aionema is ready`. Copy the first administrator token from your private terminal and sign in to the [local console](http://127.0.0.1:8787/). Use your chosen port. Keep the logs private because they contain the token.
+Verify the mount source, `/data` and `true`. Run `docker compose logs aionema` privately to find the first administrator token. Keep the logs private. [Sign in](/en/chat/) and name the bot or import a backup. Run `docker compose restart aionema` and check the same name, ID and chats before [setting up a model](/en/models/).
 
-[Try the sample conversation](/en/start/), then run these checks. Look for your selected source, `/data` and `true` in the mount details. After restarting, check the same name, ID and messages.
+Use `docker compose stop` and `docker compose start` for everyday use. After changing environment settings, run `docker compose up -d`. The `down -v` command removes project volumes.
+
+## Upgrade from RC.2
+
+If RC.2 used the unmodified `compose.release.yaml`, stop it in the original directory **before replacing the file**. For a custom project, keep the same project name, file names and overrides used at startup.
 
 ```sh
-docker inspect --format '{{range .Mounts}}{{println .Type .Source .Destination .RW}}{{end}}' "$(docker compose ps -q aionema)"
-docker compose restart aionema
-docker compose exec -T aionema aionema health
+docker compose -p aionema-beta-rc2 -f compose.release.yaml stop
 ```
 
-Use `docker compose stop` and `docker compose start` for everyday use. After changing connection settings in `.env`, run `docker compose up -d`. The `down -v` option removes project volumes. [Back up](/en/backup/) before changing versions.
+[Back up the full volume and old configuration](/en/backup/#full-installation-backup). RC.3 changes the default project name. For the default RC.2 volume, place the new `compose.release.yaml` in the original directory and keep the original `.env` and project name as shown below. For custom projects, substitute the old name after `-p` and restore your original mount, port and any additional `-f` files before starting.
 
-[Docker mounts](https://docs.docker.com/reference/compose-file/services/#volumes) · [Run a one-off command](https://docs.docker.com/reference/cli/docker/compose/run/)
+```sh
+docker compose -p aionema-beta-rc2 -f compose.release.yaml config --quiet
+docker compose -p aionema-beta-rc2 -f compose.release.yaml up -d
+docker compose -p aionema-beta-rc2 -f compose.release.yaml exec -T aionema aionema health
+```
 
-[Console sign-in](/en/chat/) · [Storage troubleshooting](/en/faq/data/)
+Keep using those project and file arguments. If prompted to name a new Life, stop and check the original volume and mount.

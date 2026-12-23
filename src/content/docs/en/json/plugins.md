@@ -28,7 +28,7 @@ Get the installed item’s `key` and `version_token` from `GET /api/plugins`. Th
 
 ## Versions and data retention
 
-**Beta RC.** Read `GET /api/plugins?view=installed` and take `key` and `version_token` from the matching item. [Review update](/en/plugins/manage/#updates-and-rollback) can send the following to `POST /api/plugins/review`.
+Read `GET /api/plugins?view=installed` and take `key` and `version_token` from the matching item. [Review update](/en/plugins/manage/#updates-and-rollback) can send the following to `POST /api/plugins/review`.
 
 ```json
 {
@@ -70,7 +70,7 @@ For reinstallation, take the selected copy’s `token` from the matching marketp
 
 ## Plugin health
 
-**Beta RC.** As the deployer, read `health` and `has_history` from the matching item in `GET /api/plugins`. Opening [Call and management history](/en/plugins/manage/#call-history-and-troubleshooting) sends these two fields to `POST /api/plugins/history`.
+As the deployer, read `health` and `has_history` from the matching item in `GET /api/plugins`. Opening [Call and management history](/en/plugins/manage/#call-history-and-troubleshooting) sends these two fields to `POST /api/plugins/history`.
 
 ```json
 {

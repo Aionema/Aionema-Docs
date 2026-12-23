@@ -25,6 +25,10 @@ If you modify Aionema and make that version available for remote interaction ove
 2. Operators of a modified version can set `AIONEMA_SOURCE_URL` to the corresponding source URL or `AIONEMA_SOURCE_ARCHIVE` to the local source archive. When setting `AIONEMA_PUBLIC_ORIGIN`, use an address reachable by remote users. Verify the link and version from a user’s perspective.
 3. Before publishing, exclude administrator tokens, API keys, chat records, memory databases and personal backups from the source tree.
 
+## Project collaboration policy
+
+The project prohibits using Anthropic products, including Claude and Claude Code, to obtain, develop, modify or redistribute Aionema. It declines contributions made with those products. The [collaboration policy](/en/about/contributing/) covers indirect use, reviews, tests and human submission. AGPLv3 rights remain unchanged.
+
 ## Other components
 
 Third-party libraries, plugins, model weights and external services may each have their own terms. Check the accompanying notices and provider documentation. The [End User License Agreement](/en/about/eula/) covers self-hosting and external services.

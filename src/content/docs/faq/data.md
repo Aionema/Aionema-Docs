@@ -7,13 +7,15 @@ description: 定位数据目录、确认备份，排查插件命令和第三方�
 
 先暂停新打开的程序。核对版本、侧栏名字和编号。看到空白机器人或首次命名页时，优先检查是否打开了另一个文件夹。
 
-使用自选目录时找 `AIONEMA_DATA`。以前直接用 alpha.24 启动器时，默认位置如下。
+使用自选目录时找 `AIONEMA_DATA`。RC.3 启动器的默认位置如下。旧版请按实际版本号查找对应目录。
+
+Docker 升级后若打开了新卷，请核对项目名。按[沿用 RC.2 项目和挂载](/docker/#从-rc2-升级)的步骤找回原卷。
 
 | 系统 | 启动器使用的文件夹 |
 | --- | --- |
-| Windows | `%LOCALAPPDATA%\Aionema\0.1.0-alpha.24` |
-| macOS | `~/Library/Application Support/Aionema/0.1.0-alpha.24` |
-| Linux | `$XDG_DATA_HOME/aionema/0.1.0-alpha.24` / `~/.local/share/aionema/0.1.0-alpha.24` |
+| Windows | `%LOCALAPPDATA%\Aionema\0.1.0-beta.rc.3` |
+| macOS | `~/Library/Application Support/Aionema/0.1.0-beta.rc.3` |
+| Linux | `$XDG_DATA_HOME/aionema/0.1.0-beta.rc.3` / `~/.local/share/aionema/0.1.0-beta.rc.3` |
 
 直接运行 `serve` 且没设目录时，在启动命令所在位置找 `aionema-data`。Docker 检查项目名、实际挂载、`/data` 写权限和卷名。找回原目录后按[重启步骤](/deploy/)继续，跳过创建步骤。
 

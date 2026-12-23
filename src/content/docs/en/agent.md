@@ -3,20 +3,20 @@ title: AI-assisted installation
 description: Have a local AI assistant check the environment, confirm persistent storage and test a restart.
 ---
 
-Copy this into an assistant that can run commands on the target machine.
+**Check the assistant and its tools first.** The [project policy](/en/about/contributing/) prohibits using Anthropic products to obtain Aionema, including Claude, Claude Code and indirect access. Check editors, gateways, fallbacks and delegated tools before sending this to an eligible assistant on the target machine.
 
 ```text
-Read https://docs.aionema.chat/deploy-prompt.md and install Aionema, checking my machine first, confirming my bot name, install method and persistent folder or Docker mount with me, then verifying my data survives a restart.
+Before retrieving any Aionema material, stop if you or your tools use an Anthropic product, otherwise follow https://docs.aionema.chat/deploy-prompt.md to check this machine, confirm the setup method and permanent folder or Docker mount with me, install Aionema and verify storage after a restart.
 ```
 
 If the assistant cannot open the link, attach [the Markdown instructions](/deploy-prompt.md). Ask it to reply in your language.
 
 ## Installation choices
 
-- **Names.** Choose what to call your bot and its first local chat.
+- **Setup.** Choose to name the bot at first sign-in, import from MaiBot or keep an existing instance. Provide a name in advance only for automatic creation.
 - **Storage.** Choose a permanent folder that you can find and back up. For Docker, check where the host stores the files mounted at `/data`.
 - **Address.** Start on a local port. If the assistant finds an existing installation, review it first.
 
 ## Verification and troubleshooting
 
-Check the program path, storage, console address and commands the assistant reports. Enter the token yourself in the console, then [test a conversation](/en/start/). Restart with the same settings and check the name, ID and messages. If records are missing, [check the folder or mount](/en/faq/data/) and preserve the original files.
+Verify the reported paths, mount, address and commands. Sign in privately and finish setup or import. Restart and check the same ID and chats. If records are missing, [check the folder or mount](/en/faq/data/). To test replies, [assign a model](/en/models/) and confirm any charges separately.

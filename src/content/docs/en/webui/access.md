@@ -3,7 +3,7 @@ title: Access and usage
 description: Review message access, daily limits and usage by account, chat or topic.
 ---
 
-This page covers the **Beta RC**. Choose **Pause auto-replies** for an hour of quiet. To keep new messages local, choose **Receive only**. They have different effects on model usage.
+[Process new messages](/en/webui/chats/) changes the same permission. Choose **Pause auto-replies** for an hour of quiet. To keep new messages local, choose **Receive only**. They have different effects on model usage.
 
 ## Chat permissions
 
@@ -12,7 +12,7 @@ Open **Sources & usage** from **Chat** or **Adapters**. Search by account, group
 | Setting | What happens next |
 | --- | --- |
 | Send & receive | Learn, call the model and reply when eligible |
-| Receive only | Receive and learn locally. Skip external planning, visual services, plugins and replies for new messages |
+| Receive only | Store authorized messages and attachments locally. Pause planning, learning, plugins and replies |
 | Disabled | Stop new messages. Administrators can still review history. Withdrawals and pending delivery receipts can still arrive |
 
 Leaving **Send & receive** cancels pending replies and proactive permissions for that source. It clears associated visual indexes and plugin working state. Skipped replies stay skipped. Console chats require **Send & receive** for typing.

@@ -23,9 +23,9 @@ Read `GET /api/model-tuning` and POST to the same URL with the current `life`, `
 }
 ```
 
-`values` replaces the whole row. Fields are `temperature`, `top_p`, `max_output_tokens`, `timeout_seconds` and `reasoning_effort`. Omission restores inheritance. For a profile override replace `task` with both `name` and `generation`. The add-service form uses `config.reasoning.effort` instead.
+`values` replaces the whole row. Fields are `temperature`, `top_p`, `max_output_tokens`, `timeout_seconds` and `reasoning_effort`. Omission restores inheritance. For a profile override replace `task` with both `name` and `generation`.
 
-To override a specific model in one role on Beta RC, keep `task` and include that model’s `name`, `generation` and full row of `values`. Tuning uses `chat` for Planner and `replyer` for a separate Replyer. Role assignment uses `planner` or `replyer`.
+To override a specific model in one role, keep `task` and include that model’s `name`, `generation` and full row of `values`. Tuning uses `chat` for Planner, `replyer` for a separate Replyer and `learner` for learning. Assignment uses `planner`, `replyer` or `learner`.
 
 For task assignment read `GET /api/model-tasks`. Take the task’s `version` from `items` and the service `name` and `generation` from `profiles`. Tasks are `vision`, `text_embedding` and `image_embedding`. A test at `POST /api/model-tasks/probe` may incur charges.
 
@@ -52,7 +52,7 @@ Check that the matching task has `last.probe` and an empty `last.error`. Verify 
 
 ## Reasoning summary
 
-On Beta RC, the [Reasoning summary setting](/en/models/parameters/#reasoning-summaries) maps to `reasoning_summary` for OpenAI Responses and Gemini chat. Use `true` to request a summary, `false` to explicitly skip the request, or omit the field to inherit. With no setting at any level, requests default to off.
+The [Reasoning summary setting](/en/models/parameters/#reasoning-summaries) maps to `reasoning_summary` for OpenAI Responses and Gemini chat. Use `true` to request a summary, `false` to explicitly skip the request, or omit the field to inherit. With no setting at any level, requests default to off.
 
 | Scope | Field |
 | --- | --- |

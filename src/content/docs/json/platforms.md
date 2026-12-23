@@ -9,7 +9,7 @@ sidebar:
 
 ## 适配器连接
 
-部署者先读 `GET /api/connections`。取顶层 `life` 和 `items` 里对应平台自己的 `version`。以下两个示例只测试连接和账号，测试会联系实际服务。[先核对地址和账号](/platforms/#beta-rc-适配器)。
+部署者先读 `GET /api/connections`。取顶层 `life` 和 `items` 里对应平台自己的 `version`。以下两个示例只测试连接和账号，测试会联系实际服务。[先核对地址和账号](/platforms/#适配器)。
 
 **QQ** 使用 `POST /api/connections/onebot`。`endpoint` 把界面的协议、主机和端口拼在一起。`client_type` 可选 `auto`、`snowluma`、`napcat`、`onebot_v11`。`expected_account` 填机器人 QQ 号或留空。首次连接免密服务时可以省略 `token`。
 
@@ -49,7 +49,7 @@ sidebar:
 
 ## 平台会话与权限
 
-下面从 **Beta RC** 新建 Telegram 私聊开始。`POST /api/rooms` 使用 `state.life` 和 `state.operator.name`。`account` 是机器人账号数字，`conversation` 是对方的聊天 ID，均保留字符串形式。QQ 把 `platform` 改成 `onebot`。群聊用 `direct: false`，论坛话题另填数字字符串 `topic`。
+以下示例创建一个 Telegram 私聊。`POST /api/rooms` 使用 `state.life` 和 `state.operator.name`。`account` 是机器人账号数字，`conversation` 是对方的聊天 ID，均保留字符串形式。QQ 把 `platform` 改成 `onebot`。群聊用 `direct: false`，论坛话题另填数字字符串 `topic`。
 
 ```json
 {
@@ -64,14 +64,35 @@ sidebar:
 }
 ```
 
-alpha.24 的新建会话没有 `mode`、`life`、`expected_operator` 三项，登记后会使用现有收发和模型设置。需要先限制接收时，暂缓在该版登记。
-
 修改已有来源时，在 `GET /api/sources` 的 `sources[]` 中找到目标 `id` 和该行的 `version`。向 `POST /api/sources/<Room ID>` 提交。`active` 为正常收发，`receive_only` 为只收，`disabled` 为停收停发。[权限变更说明](/webui/access/)。
 
 ```json
 {
   "life": "<Life ID>",
+  "expected_operator": "<Operator Name>",
   "version": 0,
   "mode": "receive_only"
+}
+```
+
+`expected_operator` 填 `GET /api/sources` 返回的 `operator`。「处理新消息」在 `active` 和 `receive_only` 之间切换。`disabled` 先恢复收件。关闭处理会取消待发回复、约定和主动发言授权。
+
+## QQ 事件
+
+从 `GET /api/connections` 取 OneBot 账号、连接的 `version` 和 `event_policy.revision`。复制完整的事件开关到 `POST /api/connections/onebot/events`。示例只开戳一戳，其余项根据原设置保留。
+
+```json
+{
+  "life": "<Life ID>",
+  "version": 0,
+  "account": "<Bot Account ID>",
+  "revision": 0,
+  "events": {
+    "poke": true,
+    "recall": false,
+    "face": false,
+    "reaction": false,
+    "mute": false
+  }
 }
 ```

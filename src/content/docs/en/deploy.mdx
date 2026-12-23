@@ -11,7 +11,7 @@ Choose one installation path. Windows, macOS and Linux have native packages. Doc
 
 ## Package selection
 
-Open **Assets** on the [alpha.24 release](https://github.com/Aionema/Aionema/releases/tag/v0.1.0-alpha.24). Download `SHA256SUMS` and the archive beginning with `aionema-0.1.0-alpha.24-` and ending as shown below.
+Open **Assets** on the [Beta RC.3 release](https://github.com/Aionema/Aionema/releases/tag/v0.1.0-beta.rc.3). Download `SHA256SUMS` and the archive beginning with `aionema-0.1.0-beta.rc.3-` and ending as shown below.
 
 | Computer | Where to look | Filename ending |
 | --- | --- | --- |
@@ -22,20 +22,20 @@ Open **Assets** on the [alpha.24 release](https://github.com/Aionema/Aionema/rel
 
 ## Bot name and data directory
 
-For the **local Beta RC**, choose an empty data folder, set `AIONEMA_DATA` and `AIONEMA_LISTEN`, then run `./aionema serve` (`.\aionema.exe serve` on Windows) from the program folder. [Name the bot in the console](/en/chat/#administrator-sign-in) or [preview a previous backup](/en/backup/maibot/#import-during-initial-setup). Skip the file creation steps below.
-
-**On alpha.24, do this before opening the launcher.** Pick an empty folder you can write to and keep long term, separate from the program. Move the generated `birth.json` there. Check for duplicate filename suffixes or a hidden `.txt` extension.
-
-<BirthFile />
-
-Alternatively, [download the template](/birth.json), edit both names and save as UTF-8. [Read the field guide](/en/json/bot/).
+Choose a permanent, writable folder outside the program directory. For Docker, choose a host directory or named volume mounted at `/data`. Upgrading? [Locate your existing data first](/en/about/releases/).
 
 ## First start
 
-Place the generated file in the empty data directory. Use the first-start commands for your system once.
+Start the program for your platform and [sign in](/en/chat/). Name the bot and enter an optional persona, or [import a MaiBot backup](/en/backup/maibot/). The console handles creation. Leave `AIONEMA_LIFE_NAME` unset and skip file initialization to keep the import option available.
 
-[Windows](/en/deploy/windows/) · [macOS](/en/deploy/macos/) · [Linux](/en/deploy/linux/) · [Docker](/en/docker/) · [AI-assisted installation](/en/agent/)
+## Optional initialization file
+
+For scripted setup with a custom first chat, fill out both fields and save the file. The [blank template](/birth.json) and [initialization reference](/en/json/bot/) describe the same format.
+
+<BirthFile />
+
+Before the first start, run `./aionema-import init "<New Data Directory>/life.db" "<Path to birth.json>"` from the extracted program folder. In Windows PowerShell use `.\aionema-import.exe`. Only use this command to create a fresh database. Start the server with the same data directory.
 
 ## Stop and restart
 
-Stop the native program with **Ctrl+C** or use `docker compose stop` for containers. Restart the same version with the original folder or mount, skipping initialization. Check the original ID and chats.
+Use **Ctrl+C** for a foreground process or `docker compose stop` for Compose. Restart with the original folder or mount. Check the ID and chats before connecting a platform.

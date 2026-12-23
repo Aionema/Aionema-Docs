@@ -23,11 +23,11 @@ sidebar:
 }
 ```
 
-`values` 是整行设置。可选 `temperature`、`top_p`、`max_output_tokens`、`timeout_seconds` 和 `reasoning_effort`。省略一项即恢复继承。单个模型的「参数」用对应的 `name` 和 `generation` **替换** `task`。添加服务时，思考力度的写法是 `config.reasoning.effort`。
+`values` 是整行设置。可选 `temperature`、`top_p`、`max_output_tokens`、`timeout_seconds` 和 `reasoning_effort`。省略一项即恢复继承。单个模型的「参数」用对应的 `name` 和 `generation` **替换** `task`。
 
-Beta RC 若只改某个模型在某一分工的表现，保留 `task` 并同时传入该模型的 `name`、`generation` 和这一项完整的 `values`。调参时规划模型的任务名是 `chat`，独立回复用 `replyer`。应用分工时角色名才用 `planner` 或 `replyer`。
+若只改某个模型在某一分工的表现，保留 `task` 并同时传入该模型的 `name`、`generation` 和这一项完整的 `values`。调参时规划模型的任务名是 `chat`，独立回复用 `replyer`，学习整理用 `learner`。应用分工时角色名才用 `planner`、`replyer` 或 `learner`。
 
-「模型分工」先读 `GET /api/model-tasks`。从 `items` 取该任务的 `version`，从 `profiles` 取服务的 `name` 和 `generation`。三项任务分别是 `vision`、`text_embedding` 和 `image_embedding`。向 `POST /api/model-tasks/probe` 提交试测，可能计费。
+「模型分工」先读 `GET /api/model-tasks`。从 `items` 取该任务的 `version`，从 `profiles` 取服务的 `name` 和 `generation`。任务包括 `vision`、`text_embedding` 和 `image_embedding`。向 `POST /api/model-tasks/probe` 提交试测，可能计费。
 
 ```json
 {
@@ -52,7 +52,7 @@ Beta RC 若只改某个模型在某一分工的表现，保留 `task` 并同时�
 
 ## 推理摘要
 
-Beta RC 的 [推理摘要选项](/models/parameters/#推理摘要)对应 `reasoning_summary`。在 OpenAI Responses 或 Gemini 的聊天设置中，`true` 表示请求，`false` 表示明确不请求，省略字段表示继承。所有层级都没设置时默认不请求。
+[推理摘要选项](/models/parameters/#推理摘要)对应 `reasoning_summary`。在 OpenAI Responses 或 Gemini 的聊天设置中，`true` 表示请求，`false` 表示明确不请求，省略字段表示继承。所有层级都没设置时默认不请求。
 
 | 修改位置 | 字段 |
 | --- | --- |

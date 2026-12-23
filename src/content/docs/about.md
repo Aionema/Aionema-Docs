@@ -35,4 +35,6 @@ Aionema 项目团队由以个人身份参加开发和维护的成员组成。每
 
 ## 项目链接
 
+[Beta RC 更新与升级](/about/releases/) · [项目协作规则与 Anthropic 产品禁令](/about/contributing/)
+
 [官网](https://aionema.chat/) · [主程序源码](https://github.com/Aionema/Aionema) · [版本与下载](https://github.com/Aionema/Aionema/releases) · [问题反馈](https://github.com/Aionema/Aionema/issues) · [手册仓库](https://github.com/Aionema/Aionema-Docs)

@@ -3,9 +3,9 @@ title: Telegram
 description: 设置 Telegram 长轮询或 Webhook，登记私聊、群组和话题。
 ---
 
-在 Beta RC 中，用部署者令牌登录后打开「适配器 → Telegram Bot API」。使用 alpha.24 时，直接跳到下方的回调设置。
+用部署者令牌登录后打开「适配器 → Telegram Bot API」。
 
-## Beta RC 长轮询
+## 长轮询
 
 1. 在「适配器 → Telegram Bot API」填写完整 Bot Token。官方 Bot API 地址保留 `https://api.telegram.org`。恒宇会主动获取新消息，使用长轮询时无需准备公开网址。
 2. 点「测试连接」，核对账号后点「保存并连接」。测试只检查服务和账号。若提示已有 webhook，先确认旧服务确实要停用，再由账号管理者切换接收方式。恒宇会保留原回调。一个机器人只运行一个轮询实例。
@@ -15,9 +15,9 @@ description: 设置 Telegram 长轮询或 Webhook，登记私聊、群组和话�
 
 账号识别成功后，用测试私聊发一条消息。在「会话接入」选择「添加会话」，核对账号和会话编号，先选「只收消息」。再发一条消息，确认目标无误后改为「正常收发」。
 
-## alpha.24 Webhook
+## Webhook
 
-按[环境变量设置说明](/platforms/#alpha24-环境变量)把下方字段交给启动恒宇的终端或 Docker。
+按[环境变量设置说明](/platforms/#回调环境变量)把下方字段交给启动恒宇的终端或 Docker。
 
 准备机器人令牌、用户名、目标聊天的数字 ID 和一个 Telegram 能访问的 HTTPS 地址。可以只把 `/platforms/telegram` 转到恒宇，管理台继续留在本机。
 

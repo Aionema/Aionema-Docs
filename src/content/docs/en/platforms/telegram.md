@@ -3,9 +3,9 @@ title: Telegram
 description: Set up polling or a Telegram webhook and register a chat or topic.
 ---
 
-On Beta RC sign in as the deployer and open **Adapters → Telegram Bot API**. On alpha.24 follow the callback instructions below.
+Sign in as the deployer and open **Adapters → Telegram Bot API**.
 
-## Long polling on Beta RC
+## Long polling
 
 1. Open **Adapters → Telegram Bot API**. Enter the complete Bot Token and keep `https://api.telegram.org` for the official service. Aionema checks for updates itself. A public callback URL is unnecessary for polling.
 2. Select **Test connection**, verify the account and click **Save and connect**. Testing only checks the service and account. Aionema leaves existing webhooks intact. If one is active, confirm that you want to retire the old receiver before changing delivery methods. Run one poller per bot.
@@ -15,9 +15,9 @@ On Beta RC sign in as the deployer and open **Adapters → Telegram Bot API**. O
 
 When the account is identified, send a test message from a private chat. In **Chat access**, select **Add chat**, check the account and chat ID and choose **Receive only**. Send a new message before enabling replies.
 
-## Webhooks on alpha.24
+## Webhooks
 
-Use the [environment instructions](/en/platforms/#environment-variables-on-alpha24) to supply these values to the launch terminal or Docker.
+Use the [environment instructions](/en/platforms/#callback-environment-variables) to supply these values to the launch terminal or Docker.
 
 Prepare your bot token and username, the numeric chat ID and an HTTPS address Telegram can reach. Forward just `/platforms/telegram` and keep the console local.
 

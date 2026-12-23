@@ -11,9 +11,17 @@ Sign in as the **deployer**, resume the bot if needed, exit Research mode and op
 
 ## Sources and compatibility
 
-- **MaiBot.** Sync the MaiBot catalog, filter by source and compatibility, then search by name, author or purpose. Check the supported functions in the details. Review the plugin’s own switches before enabling it. The previous list remains available if a sync fails.
-- **Aionema catalog, Beta RC.** Filter for listed Aionema releases. Install a bundled entry such as `demo.sparkline`, enable it and try `/sparkline 4 7 6 12 10 16`. Sync the Aionema catalog for newer release information.
+- **MaiBot.** Sync the MaiBot catalog and choose MaiBot as the source. Select **Available or inspectable** or filter by compatibility. Search by name, author or purpose. The last local list remains available if a sync fails.
+- **Aionema catalog.** Filter for listed Aionema releases. Install a bundled entry such as `demo.sparkline`, enable it and try `/sparkline 4 7 6 12 10 16`. Sync the Aionema catalog for newer release information.
 - **A file you have, on builds with embedded runtime support.** Choose **Import native plugin**, select a `.aionema-plugin` file and check the publisher, version and permissions. If an older package is incompatible, ask the author for a matching version.
+
+## MaiBot SDK 2.x support
+
+Open a plugin’s details page. Check its author, version, instructions, dependencies and permissions, then read **MaiBot compatibility**. A version matched only by SDK 2.x can use just the listed interfaces.
+
+- **Ready to inspect** or **Ready to test** means the next step is inspection or a local test. Check the result before enabling it.
+- **Partial support** lists unavailable capabilities. If a feature you need is missing, choose another version or plugin.
+- **Verified** applies to the interfaces shown. Check the plugin’s own switches and grant only the access you intend.
 
 ## Installation and activation
 

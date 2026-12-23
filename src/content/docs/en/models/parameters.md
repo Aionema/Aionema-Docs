@@ -7,7 +7,7 @@ Start with the defaults. After the first successful reply, change one setting at
 
 ## Parameter ranges and precedence
 
-On Beta RC, open **Settings** for the relevant role under **Models → Tasks** or edit a specific model in the library. Each field uses the first available value in this order — role override, model parameter, provider default, then task default. A separate Replyer inherits missing task defaults from Planner. Following Planner uses its effective parameters directly. On alpha.24, go to **Models → Planning & replies → Task parameters**. For one model, choose **Parameters** on its row. On alpha.24 each field uses the model override first, then the task value, then the default. Clear a field and save to inherit its value. Tuning alone does not require the key again.
+Open **Settings** for the relevant role under **Models → Tasks** or edit a specific model in the library. Each field uses the first available value in this order — role override, model parameter, provider default, then task default. A separate Replyer inherits missing task defaults from Planner. Following Planner uses its effective parameters directly.
 
 | Parameter | What to try |
 | --- | --- |
@@ -19,9 +19,11 @@ On Beta RC, open **Settings** for the relevant role under **Models → Tasks** o
 
 Saved settings apply to new requests. Preview the combined values using the reference task or model. If the provider rejects a setting, clear the field you changed most recently.
 
+For a separate [Vision output limit](/en/memory/images/), open **Models → Tasks → Image understanding → Output token limit**. Changing this limit affects the next image request and leaves the chat output limit in place.
+
 ## Reasoning summaries
 
-On Beta RC, you can ask **OpenAI Responses** or **Gemini** for a short explanation during chat. Aionema leaves requests off by default. To request summaries for the Planner alone, follow these steps.
+You can ask **OpenAI Responses** or **Gemini** for a short explanation during chat. Aionema leaves requests off by default. To request summaries for the Planner alone, follow these steps.
 
 1. Open **Models → Tasks → Planner → Settings**, choose the model and open **Role overrides**.
 2. Set **Reasoning summary** to **Request** and save. **Do not request** overrides an inherited request. **Inherit** uses the existing setting and shows its current value when available.

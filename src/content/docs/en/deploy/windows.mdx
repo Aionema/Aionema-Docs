@@ -1,15 +1,11 @@
 ---
 title: Windows installation
-description: Verify the package, initialize storage and start Aionema on Windows.
+description: Verify the package, choose storage and start Aionema on Windows.
 ---
-
-import BirthFile from '../../../../components/BirthFile.astro';
-
-These commands use the native alpha.24 package. For an existing Beta RC build, follow [first-run setup](/en/config/bot/).
 
 ## Download and verification
 
-Check **Settings → System → About → System type**. Use `windows-x86_64.zip` for 64-bit Intel or AMD. Open **Assets** on the [alpha.24 release](https://github.com/Aionema/Aionema/releases/tag/v0.1.0-alpha.24). Download `SHA256SUMS` and the archive beginning with `aionema-0.1.0-alpha.24-` and ending as shown below.
+Check **Settings → System → About → System type**. Use `windows-x86_64.zip` for 64-bit Intel or AMD. Open **Assets** on the [Beta RC.3 release](https://github.com/Aionema/Aionema/releases/tag/v0.1.0-beta.rc.3). Download `SHA256SUMS` and the archive beginning with `aionema-0.1.0-beta.rc.3-` with the suffix above.
 
 In your downloads folder, replace the placeholder with the full filename. Match the 64 hexadecimal digits to the same filename in `SHA256SUMS` before extracting the entire archive. The Source code links contain the project sources.
 
@@ -19,41 +15,27 @@ Get-FileHash -Algorithm SHA256 ".\<Your Archive>"
 
 ## Data folder and bot name
 
-**On alpha.24, do this before opening the launcher.** Pick an empty folder you can write to and keep long term, separate from the program. Move the generated `birth.json` there. Check for duplicate filename suffixes or a hidden `.txt` extension.
+Choose one startup method. For an existing installation, [back up and locate its data](/en/about/releases/) first.
 
-<BirthFile />
-
-Alternatively, [download the template](/birth.json), edit both names and save as UTF-8. [Read the field guide](/en/json/bot/).
+- **Launcher.** Run `Start Aionema.cmd` in the extracted folder to open the console. Without `AIONEMA_DATA`, the default is `%LOCALAPPDATA%\Aionema\0.1.0-beta.rc.3`.
+- **Custom directory.** Choose a permanent writable folder outside the program files. Start with an empty folder for a new bot. Follow the commands below.
 
 ## First start
 
-Right-click the folder containing `aionema.exe` and choose **Open in Terminal** with PowerShell. Replace `<Your Data Directory>` with the absolute path and keep the quotes. Check that the folder contains only your prepared `birth.json`. If `life.db` already exists, skip to the restart instructions.
+If the launcher is running, skip these commands. For a custom path, open PowerShell in the extracted program folder. Replace the placeholder, including the brackets, with an absolute path. Keep the quotes. Pick a free port if 8787 is taken.
 
 ```powershell
 $env:AIONEMA_DATA = "<Your Data Directory>"
 $env:AIONEMA_LISTEN = "127.0.0.1:8787"
-.\aionema-import.exe init "$env:AIONEMA_DATA\life.db" "$env:AIONEMA_DATA\birth.json"
-if ($LASTEXITCODE -eq 0) { .\aionema.exe serve }
+.\aionema.exe serve
 ```
 
-A `life` ID and `staged` confirm that your chosen name was saved. The server then prints **First administrator token** and the console address. Save the token in a password manager and keep this terminal open. Visit [http://127.0.0.1:8787/](http://127.0.0.1:8787/) to [sign in and chat](/en/chat/). If the port is taken, use a free one in both places.
-
-If `life.db` already exists, use the restart instructions. Editing `birth.json` does not rename an existing bot. Some older messages use a fixed greeting. Check the sidebar for the saved name and ID.
+Keep the window open. Save the **First administrator token** privately and [sign in](/en/chat/) at the printed address, usually [http://127.0.0.1:8787/](http://127.0.0.1:8787/). Enter a name or import a backup. Set up [Planner](/en/models/) before testing a reply.
 
 ## Stop and restart
 
-Press **Ctrl+C** in the running terminal to stop. When opening a new terminal, set the **same path** again. You can save the startup commands locally without any credentials.
-
-```powershell
-$env:AIONEMA_DATA = "<Your Data Directory>"
-$env:AIONEMA_LISTEN = "127.0.0.1:8787"
-if (Test-Path -LiteralPath "$env:AIONEMA_DATA\life.db") { .\aionema.exe serve }
-```
-
-If nothing happens, check the path. To open a browser automatically, replace `serve` with `launch` **in the terminal with the same settings**. Double-clicking a launcher without `AIONEMA_DATA` uses a version-specific system folder. [Find your data](/en/faq/data/)
+Press **Ctrl+C**. Use the same launcher or repeat the commands with the same path and port. If you see the setup page again, stop and [check the data directory](/en/faq/data/).
 
 ## Verification and troubleshooting
 
-With the same port setting, run `.\aionema.exe health`. Look for `Aionema is ready`, then sign in and check the bot name and chat.
-
-[Sign in](/en/chat/) · [Troubleshoot startup](/en/faq/setup/) · [Find existing data](/en/faq/data/)
+In another terminal with the same settings, run `.\aionema.exe health`. Check for `Aionema is ready` and verify the saved ID in the console. [Startup help](/en/faq/setup/)
